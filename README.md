@@ -62,6 +62,20 @@ The dissertation lists the SHA-256 of four analysis scripts (Appendix "Artefacts
 
 The scripts were written for one lab and a few cloud machines, so they expect the lab addresses (192.168.0.0/24, broker at .101, attacker at .102) and some fixed paths. Secrets are read from the environment (for example `TESTBED_SUDO_PW`) or from files kept out of the repository. Software versions: zenoh-pico and `zenohd` 1.10.1, Micro XRCE-DDS Client and Agent 3.0.2, ESP-IDF v5.5, Ubuntu 24.04 with Mininet-WiFi 2.7, Python 3.11 with the packages of `d2-emulation/images/xai/requirements.txt` (NFStream 6.6.0, scikit-learn 1.9.1, XGBoost 3.2.0).
 
+## Building the emulation
+
+The emulation runs on an Ubuntu 24.04 host with `mac80211_hwsim` (a cloud VM; the WSL2 kernel lacks it). `docs/replicas/runbook-d2-wifi-vps.md` walks through a full round, and `docs/v6/PROVISIONAMENTO.md` records how the v6 hosts were set up.
+
+1. `d2-emulation/wifi/setup_vps.sh` installs Mininet-WiFi, `wmediumd` and Docker.
+2. `d2-emulation/build_images.sh` builds the node, broker, attacker and processing images.
+3. The attacker image of v6 is built on top of that one:
+   `docker build -t d2/attacker:unified -f images/attacker/Dockerfile.xrce images/attacker`, then
+   `docker build -t d2/attacker:v6 -f images/attacker/Dockerfile.v6 images/attacker` (from `d2-emulation/`). Zenoh v6.1 and v6.2 use `images/node_zenohpico/v61/Dockerfile` and `wifi/v62/Dockerfile`.
+4. `wmediumd` with the larger netlink buffer: clone wmediumd at commit `63e9fc9` into `/root/wmediumd`, run `wifi/build_wmd_bigbuf.sh` and install the binary as `/opt/wmediumd-bigbuf/wmediumd`, the path the scenarios use.
+5. The analysis images `d2/analysis` and `d2/xai` were built by hand on `python:3.11`; their Dockerfiles were not kept, and `images/analysis/requirements.txt` and `images/xai/requirements.txt` list their exact packages.
+
+The XRCE-DDS node firmware of the physical testbed is in its own repository (link above).
+
 ## Citation
 
 If you use this code or the datasets, please cite the dissertation above.

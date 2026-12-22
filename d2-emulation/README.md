@@ -68,7 +68,7 @@ Saídas:
 - `labels/labels-<proto>-emu.csv` — rótulos emitidos pelo orquestrador (hora do run).
 - `data/dataset-<proto>-emu.csv` — **dataset final rotulado** (features nfstream +
   `Protocol`/`Attack_Type`/`Label`), comparável com `../d1-physical/final/<proto>/dataset-<proto>.csv` do D1
-  (XRCE = run4, Zenoh = run3). Comparação feita: [`COMPARACAO-D1-D2.md`](COMPARACAO-D1-D2.md).
+  (XRCE = run4, Zenoh = run3).
 
 ## Modo acelerado (`TIME_SCALE=k`)
 

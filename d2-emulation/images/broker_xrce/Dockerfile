@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends iw rfkill \
         ca-certificates iputils-ping iproute2 ethtool \
     && rm -rf /var/lib/apt/lists/*
 
-# eProsima Micro-XRCE-DDS-Agent v2.4.3 (superbuild baixa/compila Fast-CDR etc).
+# eProsima Micro-XRCE-DDS-Agent v3.0.2 (superbuild baixa/compila Fast-CDR etc).
 RUN git clone --depth 1 -b v3.0.2 https://github.com/eProsima/Micro-XRCE-DDS-Agent.git /opt/Micro-XRCE-DDS-Agent \
     && cd /opt/Micro-XRCE-DDS-Agent && mkdir build && cd build \
     && cmake -DUAGENT_BUILD_EXECUTABLE=ON .. \
