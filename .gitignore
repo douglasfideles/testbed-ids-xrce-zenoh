@@ -70,3 +70,6 @@ venv/
 *.orig*
 *.pre-*
 *.bak
+
+# operação do laboratório (painel, monitor, cópia de pcaps), fora do repositório
+monitoring/
