@@ -1,0 +1,1055 @@
+{
+ "gerado_utc": "2026-12-14 00:34:37",
+ "base": "/root/runs/v6/d3-zenoh-v61",
+ "proto": "zenoh",
+ "host": {
+  "hostname": "vultr",
+  "kernel": "6.8.0-151-generic",
+  "versao_kernel": "#151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026",
+  "cpu": "Intel Core Processor (Broadwell, no TSX, IBRS)",
+  "ncpu": 6,
+  "mem_gb": 15.6,
+  "hipervisor": {
+   "systemd_detect_virt": "microsoft",
+   "lscpu_vendor": "Microsoft",
+   "dmi_sys_vendor": "Vultr",
+   "dmi_product": "VC2"
+  },
+  "rmem_max": "16777216",
+  "uptime_s": "805847.16"
+ },
+ "fatias": [
+  {
+   "dir": "main/zenoh/slice1",
+   "accept": "ACEITA pacotes=4137614 drops=0 rotulos=24/24 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 13:38:18",
+     "2026-12-13 16:38:18"
+    ],
+    "stall": {
+     "blocos": 181,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 51.0,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1066,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 22341,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.04,
+     "horas_sem_ataque": 2.16,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 13:38:18",
+    "2026-12-13 16:38:18"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice10",
+   "accept": "ACEITA pacotes=3488539 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 20:22:22",
+     "2026-12-13 23:22:22"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 59.7,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1065,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 2806,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.03,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 20:22:22",
+    "2026-12-13 23:22:22"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice11",
+   "accept": "ACEITA pacotes=3335323 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 20:22:22",
+     "2026-12-13 23:22:22"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 59.7,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1065,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 26360,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 20:22:22",
+    "2026-12-13 23:22:22"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice12",
+   "accept": "ACEITA pacotes=4102498 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 20:22:22",
+     "2026-12-13 23:22:22"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 59.7,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1062,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 25864,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.17,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 20:22:22",
+    "2026-12-13 23:22:22"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice2",
+   "accept": "ACEITA pacotes=3491822 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 13:38:18",
+     "2026-12-13 16:38:18"
+    ],
+    "stall": {
+     "blocos": 181,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 51.0,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1065,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 10090,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.03,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 13:38:18",
+    "2026-12-13 16:38:18"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice3",
+   "accept": "ACEITA pacotes=3333613 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 13:38:18",
+     "2026-12-13 16:38:18"
+    ],
+    "stall": {
+     "blocos": 181,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 51.0,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1064,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 21478,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 13:38:18",
+    "2026-12-13 16:38:18"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice4",
+   "accept": "ACEITA pacotes=4152253 drops=0 rotulos=24/24 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 13:38:18",
+     "2026-12-13 16:38:18"
+    ],
+    "stall": {
+     "blocos": 181,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 51.0,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1073,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 17610,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.05,
+     "horas_sem_ataque": 2.17,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 13:38:18",
+    "2026-12-13 16:38:18"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice5",
+   "accept": "ACEITA pacotes=4137540 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 17:00:49",
+     "2026-12-13 20:00:49"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 78.1,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1065,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 24120,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.04,
+     "horas_sem_ataque": 2.19,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 1,
+      "por_hora": 1.2,
+      "p250_500_h": 0.0,
+      "volta_conj": 0.0,
+      "com_fila": 1.0
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 17:00:49",
+    "2026-12-13 20:00:49"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice6",
+   "accept": "ACEITA pacotes=3492318 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 17:00:49",
+     "2026-12-13 20:00:49"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 78.1,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1064,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 7585,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.03,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 17:00:49",
+    "2026-12-13 20:00:49"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice7",
+   "accept": "ACEITA pacotes=3334633 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 17:00:49",
+     "2026-12-13 20:00:49"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 78.1,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1064,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 18076,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.18,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 17:00:49",
+    "2026-12-13 20:00:49"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice8",
+   "accept": "ACEITA pacotes=4131153 drops=0 rotulos=24/24 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 17:00:49",
+     "2026-12-13 20:00:49"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 78.1,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1073,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 30576,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.05,
+     "horas_sem_ataque": 2.17,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 17:00:49",
+    "2026-12-13 20:00:49"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice9",
+   "accept": "ACEITA pacotes=4139439 drops=0 rotulos=23/23 nos=10/10 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-13 20:22:22",
+     "2026-12-13 23:22:22"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 59.7,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1066,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 1,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 21927,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.04,
+     "horas_sem_ataque": 2.19,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 1,
+      "por_hora": 1.2,
+      "p250_500_h": 1.2,
+      "volta_conj": 0.0,
+      "com_fila": 0.0
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-13 20:22:22",
+    "2026-12-13 23:22:22"
+   ]
+  }
+ ],
+ "stall": {
+  "arquivo": "/root/runs/v6/d3-zenoh-v61/stall.jsonl",
+  "md5": "bfd3a972ee904037a5ea68c132c9d730",
+  "blocos_total": 658,
+  "max_ms_total": 78.1,
+  "periodo_utc": [
+   "2026-12-13 13:35:19",
+   "2026-12-14 00:34:31"
+  ],
+  "rodada": {
+   "blocos": 584,
+   "cobertura": 0.998,
+   "max_ev_ms": 78.1,
+   "ge50": 3,
+   "ge100": 0,
+   "ge50_por_h": 0.31
+  },
+  "por_fatia": {
+   "main/zenoh/slice1": {
+    "blocos": 181,
+    "cobertura": 0.998,
+    "max_ev_ms": 51.0,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice10": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 59.7,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice11": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 59.7,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice12": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 59.7,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice2": {
+    "blocos": 181,
+    "cobertura": 0.998,
+    "max_ev_ms": 51.0,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice3": {
+    "blocos": 181,
+    "cobertura": 0.998,
+    "max_ev_ms": 51.0,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice4": {
+    "blocos": 181,
+    "cobertura": 0.998,
+    "max_ev_ms": 51.0,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice5": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 78.1,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice6": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 78.1,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice7": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 78.1,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice8": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 78.1,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   },
+   "main/zenoh/slice9": {
+    "blocos": 180,
+    "cobertura": 0.998,
+    "max_ev_ms": 59.7,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.33
+   }
+  }
+ },
+ "codigo": {
+  "d2-emulation/wifi/topo_wifi.py": "965f901838e9f97cd4ec19bbe29dafd9",
+  "d2-emulation/wifi/run_wifi.sh": "117915ada539bad01249883f97c041cc",
+  "d2-emulation/wifi/accept_slice.sh": "f61f3226860afdc167a773c0dbf3024b",
+  "d2-emulation/wifi/d2_wifi_full.sh": "b59032ce6b1fb8449df62e79994267c3",
+  "d2-emulation/wifi/wifi_round.sh": "d874a8608f1b80c5f9c937bc325337c3",
+  "d2-emulation/wifi/wifi_finalize.sh": "a299e89a80fe2cfea326ef77dcf91d90",
+  "d2-emulation/wifi/recap_extra.sh": "e09fa52d2b6386c9ed5be36c4c017f94",
+  "d2-emulation/wifi/post_compact.sh": "2ea69b8341a221786a716fa67eddec98",
+  "d2-emulation/wifi/reextract_split.sh": "c50f33a70981f013d77830753cee23e7",
+  "d2-emulation/wifi/sentinel_stall.sh": "143cbb008942ae0a41d49bb088ba02cd",
+  "d2-emulation/wifi/preflight.sh": "32e21dc8819ea911c8dbc94786721033",
+  "d2-emulation/wifi/dhcp_router.py": "5d96585754d28577d6fbe95c2f13c18c",
+  "d2-emulation/wifi/discpoison_prober.py": "eb69dc9ba114a6ce326f14c4c4659911",
+  "d2-emulation/wifi/wifi_cleanup.sh": "7327a5193fedee09044111845523da0f",
+  "d2-emulation/wifi/wifi_cleanup_all.sh": "3b894c7869f0a7db8bdb03f1c1e3c530",
+  "d2-emulation/wifi/wifi_guard.sh": "55fb92c42bafa2852818b8e9d69520ae",
+  "d2-emulation/wifi/diag/stall.py": "3837c533df7476abe327345da637b675",
+  "d2-emulation/wifi/diag/silence2.py": "0f50cb854409c501ffd51fd77a2a3ebc",
+  "d2-emulation/wifi/diag/accept_v6.py": "afe1de5e022d2a02b575e1e32caa1d16",
+  "d2-emulation/wifi/diag/manifest_v6.py": "f38d84dddd1eaee01d2fb62d312daf2c",
+  "d2-emulation/images/attacker/orchestrator_emu.py": "fded2d8c544915e8f01982c8e0ea5df6",
+  "d2-emulation/images/attacker/Dockerfile.v6": "8775d7d9af9fa7abb312ad7d401d3e16",
+  "d2-emulation/gen_campaign_emu.sh": "4dd95e71ca649a125d5a47d0f66b31bf",
+  "d2-emulation/process_emu.sh": "dd05bf8673fcbb8139658b89de25a11c",
+  "d2-emulation/merge_slices.py": "aa9c3c6ad82bd1bc2bc0080f2abefa34",
+  "d2-emulation/wifi/v4/linode/concat_recap.py": "ed1bc4f82aadb42ef3f28cb6c8ea8d0e",
+  "processing/label_flows.py": "a961d578d2a2083c22aad44b9085eb7f",
+  "processing/splice_windows.py": "ccff6d6c638048d3fe88c447e882601e",
+  "processing/clean_dataset.py": "4db20aa3fc158c813026b688f3870fc4",
+  "processing/relabel_mitm.py": "7dcf8958c428126d229a94323a546413",
+  "processing/fix_flood_labels.py": "5cec39e61d7f65e415632b1353cd1b88",
+  "processing/split_pcap_windows.py": "9c1be458b3f4d6fbde0375fdb05d9571",
+  "processing/pad_frames.py": "ed2cdcf32dc6e64e5fab15cbaf8e8a30",
+  "processing/extract_features.py": "3b0cf2ec9976a34d6a71115328b69aa5",
+  "processing/rescale_time.py": "723019938cc1b1760124465f2e0baf4a",
+  "processing/verify_v6.py": "f057e4a8ad3984d570bf2494a5c2a6b0"
+ },
+ "cenario": {
+  "arquivo": "/root/testbed-d2wifi/d2-emulation/wifi/v61/d3v61-zenoh.env",
+  "sha256": "00b24aee0c898744327ede975d1cfbc96c590a998396ba65b69096b0acc0860f",
+  "scenario_env": "# rodada 2026-12-13 13:35:19 UTC\n# cenario=/root/testbed-d2wifi/d2-emulation/wifi/v61/d3v61-zenoh.env\n# repo=\nPROTO=zenoh\nDATASET_NAME=D3-wifi-v6.1\nCLEAN_SCENARIO=D2\nNNODES=10\nSPAN=36\nNSLICES=12\nBASE_CAMPAIGN_KIND=36h-classic\nATTACKER_IMAGE=d2/attacker:v6\nDHCP=1\nREASSOC=1\nWIFI_RTT_MS=0.95\nWMEDIUMD_BIN=/opt/wmediumd-bigbuf/wmediumd\nWMD_NL_RCVBUF=262144\nFLOOD_GAP_S=20\nACCEPT_STALL=1\nACCEPT_SILENCE=1\nSIL_VOLTA_MIN_N=3\nBROKER_WIRED=1\nBROKER_LISTEN_TCP=1\nZENOH_UDP=0\nBROKER_IP2_OCT=110\nDF_DOWNLINK=2700,500,15\nDF_DOWNLINK_NODES=all\nSCAN_MIN_RATE=2710,2790\nSCAN_MAX_RATE=2710,2790\nDF_TAIL=1\nDOS_PPS_HEAVY=1797\nDOS_PPS_LIGHT=477\nFLOOD_ROTULOS=\nSPLICE_SPECS=\nNODE_IMAGE_ZENOH=d2/node_zenohpico:v61\nZP_TCP_EOR=1\nZP_TCP_SNDBUF=6144\nNSLICES=12\nJOBS=zenoh:1-12"
+ },
+ "prereg_sha256": "f788459327a7dd708fa79341a8d9e7377e4f7e522c18c80865d5b70c5c30d6be",
+ "wmediumd": {
+  "bin": "/opt/wmediumd-bigbuf/wmediumd",
+  "md5": "46f541b619ee3cb56f9c0b7c5ceb62e4",
+  "WMD_NL_RCVBUF": "262144"
+ },
+ "imagens": {
+  "d2/broker_zenoh_wifi": "sha256:b7756c2de0f47cb986e14a4dcf017df8d08e8818bcb54fb682f9db81e4b2cdfb",
+  "d2/node_zenohpico": "sha256:dde2f30ea3bd0b309ed80aab1fc80822251b7368c856af398ca2d557f8733806",
+  "d2/attacker:v6": "sha256:29f2d226426be460b43726aff716fd9d7d0546689146e1726b4e551ca1ab9885",
+  "d2/processing": "sha256:cde007a16c1346471e30a8ad17e87ee1b72cfd1439899d5a78ebf80e69b81b8a",
+  "d2/analysis": "sha256:b6f03d38b05e71285c1dd11ad30cf31f1e602d41c1866d0695829e71db18f5aa",
+  "eclipse/zenoh:1.10.1": "sha256:23aa45584975e623c0a52ff086099d9b8fd7628f0dab9ae87b1c159480f2eaf9"
+ },
+ "splice": {},
+ "relabel_mitm": {
+  "fluxos": 5341449,
+  "rerrotulados_Benign_para_MitM": 0,
+  "macs_do_atacante": {
+   "1": {
+    "00:02:00:65:03:02": 583406
+   },
+   "10": {
+    "00:02:00:6e:03:02": 369974
+   },
+   "11": {
+    "00:02:00:6f:03:02": 214897
+   },
+   "12": {
+    "00:02:00:70:03:02": 573700
+   },
+   "2": {
+    "00:02:00:66:03:02": 370957
+   },
+   "3": {
+    "00:02:00:67:03:02": 215390
+   },
+   "4": {
+    "00:02:00:68:03:02": 584062
+   },
+   "5": {
+    "00:02:00:69:03:02": 583248
+   },
+   "6": {
+    "00:02:00:6a:03:02": 370837
+   },
+   "7": {
+    "00:02:00:6b:03:02": 215560
+   },
+   "8": {
+    "00:02:00:6c:03:02": 573695
+   },
+   "9": {
+    "00:02:00:6d:03:02": 583519
+   }
+  }
+ }
+}

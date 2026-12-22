@@ -1,0 +1,514 @@
+{
+ "gerado_utc": "2026-12-13 03:46:43",
+ "base": "/root/runs/v6/ns-zenoh-v61",
+ "proto": "zenoh",
+ "host": {
+  "hostname": "vultr",
+  "kernel": "6.8.0-151-generic",
+  "versao_kernel": "#151-Ubuntu SMP PREEMPT_DYNAMIC Wed Nov 11 01:28:36 UTC 2026",
+  "cpu": "Intel Core Processor (Broadwell, no TSX, IBRS)",
+  "ncpu": 6,
+  "mem_gb": 15.6,
+  "hipervisor": {
+   "systemd_detect_virt": "microsoft",
+   "lscpu_vendor": "Microsoft",
+   "dmi_sys_vendor": "Vultr",
+   "dmi_product": "VC2"
+  },
+  "rmem_max": "16777216",
+  "uptime_s": "730972.71"
+ },
+ "fatias": [
+  {
+   "dir": "flood/zenoh",
+   "accept": null,
+   "accept_v6": null,
+   "intervalo_utc": [
+    "2026-12-12 18:56:00",
+    "2026-12-13 06:56:00"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice1",
+   "accept": "ACEITA pacotes=1102570 drops=0 rotulos=22/22 nos=3/3 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-12 15:51:11",
+     "2026-12-12 18:51:11"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 71.3,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1069,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 0,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 0,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.03,
+     "horas_sem_ataque": 2.65,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 0,
+      "por_hora": 0.0,
+      "p250_500_h": 0.0,
+      "volta_conj": null,
+      "com_fila": null
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-12 15:51:11",
+    "2026-12-12 18:51:11"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice2",
+   "accept": "ACEITA pacotes=1101852 drops=0 rotulos=22/22 nos=3/3 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-12 15:51:11",
+     "2026-12-12 18:51:11"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 71.3,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1068,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 0,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 0,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.65,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 1,
+      "por_hora": 2.7,
+      "p250_500_h": 0.0,
+      "volta_conj": 0.0,
+      "com_fila": 0.0
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-12 15:51:11",
+    "2026-12-12 18:51:11"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice3",
+   "accept": "ACEITA pacotes=1100985 drops=0 rotulos=22/22 nos=3/3 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-12 15:51:11",
+     "2026-12-12 18:51:11"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 71.3,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1067,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 0,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 0,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.65,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 2,
+      "por_hora": 5.3,
+      "p250_500_h": 2.7,
+      "volta_conj": 0.0,
+      "com_fila": 0.5
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-12 15:51:11",
+    "2026-12-12 18:51:11"
+   ]
+  },
+  {
+   "dir": "main/zenoh/slice4",
+   "accept": "ACEITA pacotes=1099687 drops=0 rotulos=22/22 nos=3/3 reinicios=0 v6=[stall=cob1.00/ge100:0/ge50:0.3h sil=0.0/h(n=0,volta=None) wmd=rb524288/dfz0]",
+   "accept_v6": {
+    "intervalo_utc": [
+     "2026-12-12 15:51:11",
+     "2026-12-12 18:51:11"
+    ],
+    "stall": {
+     "blocos": 180,
+     "cobertura": 0.998,
+     "ge100": 0,
+     "ge50_por_h": 0.33,
+     "max_ev_ms": 71.3,
+     "cauda_descoberta_s": 0.0,
+     "espera_s": 0.0
+    },
+    "wmediumd": {
+     "amostras": 1065,
+     "pedido": [
+      "262144"
+     ],
+     "rb": [
+      "524288"
+     ],
+     "exe": [
+      "/opt/wmediumd-bigbuf/wmediumd"
+     ],
+     "janelas_fuzzing": 0,
+     "descartes_fuzzing": 0,
+     "descartes_fatia": 0,
+     "fuzzing_sem_amostra_antes": 0,
+     "fuzzing_sem_amostra_depois": 0
+    },
+    "silencio": {
+     "horas": 3.02,
+     "horas_sem_ataque": 2.64,
+     "n": 0,
+     "por_hora": 0.0,
+     "volta_conj": null,
+     "com_ataque": {
+      "n": 2,
+      "por_hora": 5.3,
+      "p250_500_h": 0.0,
+      "volta_conj": 0.0,
+      "com_fila": 0.5
+     }
+    },
+    "criterios": {
+     "STALL_MAX_GE100": 0,
+     "STALL_WAIT_S": "bloco+30",
+     "STALL_MAX_GE50_H": 5.0,
+     "STALL_MIN_COBERTURA": 0.9,
+     "STALL_CAUDA_REPROVA": false,
+     "SIL_MAX_H": 2.0,
+     "SIL_VOLTA_MAX": 0.5,
+     "SIL_VOLTA_MIN_N": 3,
+     "rcvbuf": 262144
+    },
+    "motivos": [],
+    "avisos": [],
+    "ok": true
+   },
+   "intervalo_utc": [
+    "2026-12-12 15:51:11",
+    "2026-12-12 18:51:11"
+   ]
+  },
+  {
+   "dir": "recap/zenoh",
+   "accept": null,
+   "accept_v6": null,
+   "intervalo_utc": [
+    "2026-12-13 01:22:40",
+    "2026-12-13 13:22:40"
+   ]
+  }
+ ],
+ "stall": {
+  "arquivo": "/root/runs/v6/ns-zenoh-v61/stall.jsonl",
+  "md5": "1424c5eaa86697b01903e15498d630b0",
+  "blocos_total": 143,
+  "max_ms_total": 53.4,
+  "periodo_utc": [
+   "2026-12-13 01:22:38",
+   "2026-12-13 03:45:52"
+  ],
+  "rodada": {
+   "blocos": 143,
+   "cobertura": 0.111,
+   "max_ev_ms": 53.4,
+   "ge50": 1,
+   "ge100": 0,
+   "ge50_por_h": 0.05
+  },
+  "por_fatia": {
+   "flood/zenoh": {
+    "blocos": 143,
+    "cobertura": 0.199,
+    "max_ev_ms": 53.4,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.08
+   },
+   "main/zenoh/slice1": {
+    "blocos": 0,
+    "cobertura": 0.0,
+    "max_ev_ms": 0,
+    "ge50": 0,
+    "ge100": 0,
+    "ge50_por_h": 0.0
+   },
+   "main/zenoh/slice2": {
+    "blocos": 0,
+    "cobertura": 0.0,
+    "max_ev_ms": 0,
+    "ge50": 0,
+    "ge100": 0,
+    "ge50_por_h": 0.0
+   },
+   "main/zenoh/slice3": {
+    "blocos": 0,
+    "cobertura": 0.0,
+    "max_ev_ms": 0,
+    "ge50": 0,
+    "ge100": 0,
+    "ge50_por_h": 0.0
+   },
+   "main/zenoh/slice4": {
+    "blocos": 0,
+    "cobertura": 0.0,
+    "max_ev_ms": 0,
+    "ge50": 0,
+    "ge100": 0,
+    "ge50_por_h": 0.0
+   },
+   "recap/zenoh": {
+    "blocos": 143,
+    "cobertura": 0.199,
+    "max_ev_ms": 53.4,
+    "ge50": 1,
+    "ge100": 0,
+    "ge50_por_h": 0.08
+   }
+  }
+ },
+ "codigo": {
+  "d2-emulation/wifi/topo_wifi.py": "3290f7089a04af4eeeb66f6d130a3337",
+  "d2-emulation/wifi/run_wifi.sh": "117915ada539bad01249883f97c041cc",
+  "d2-emulation/wifi/accept_slice.sh": "f61f3226860afdc167a773c0dbf3024b",
+  "d2-emulation/wifi/d2_wifi_full.sh": "b59032ce6b1fb8449df62e79994267c3",
+  "d2-emulation/wifi/wifi_round.sh": "d874a8608f1b80c5f9c937bc325337c3",
+  "d2-emulation/wifi/wifi_finalize.sh": "a299e89a80fe2cfea326ef77dcf91d90",
+  "d2-emulation/wifi/recap_extra.sh": "e09fa52d2b6386c9ed5be36c4c017f94",
+  "d2-emulation/wifi/post_compact.sh": "2ea69b8341a221786a716fa67eddec98",
+  "d2-emulation/wifi/reextract_split.sh": "c50f33a70981f013d77830753cee23e7",
+  "d2-emulation/wifi/sentinel_stall.sh": "143cbb008942ae0a41d49bb088ba02cd",
+  "d2-emulation/wifi/preflight.sh": "32e21dc8819ea911c8dbc94786721033",
+  "d2-emulation/wifi/dhcp_router.py": "5d96585754d28577d6fbe95c2f13c18c",
+  "d2-emulation/wifi/discpoison_prober.py": "eb69dc9ba114a6ce326f14c4c4659911",
+  "d2-emulation/wifi/wifi_cleanup.sh": "7327a5193fedee09044111845523da0f",
+  "d2-emulation/wifi/wifi_cleanup_all.sh": "3b894c7869f0a7db8bdb03f1c1e3c530",
+  "d2-emulation/wifi/wifi_guard.sh": "55fb92c42bafa2852818b8e9d69520ae",
+  "d2-emulation/wifi/diag/stall.py": "3837c533df7476abe327345da637b675",
+  "d2-emulation/wifi/diag/silence2.py": "0f50cb854409c501ffd51fd77a2a3ebc",
+  "d2-emulation/wifi/diag/accept_v6.py": "afe1de5e022d2a02b575e1e32caa1d16",
+  "d2-emulation/wifi/diag/manifest_v6.py": "f38d84dddd1eaee01d2fb62d312daf2c",
+  "d2-emulation/images/attacker/orchestrator_emu.py": "fded2d8c544915e8f01982c8e0ea5df6",
+  "d2-emulation/images/attacker/Dockerfile.v6": "8775d7d9af9fa7abb312ad7d401d3e16",
+  "d2-emulation/gen_campaign_emu.sh": "4dd95e71ca649a125d5a47d0f66b31bf",
+  "d2-emulation/process_emu.sh": "dd05bf8673fcbb8139658b89de25a11c",
+  "d2-emulation/merge_slices.py": "aa9c3c6ad82bd1bc2bc0080f2abefa34",
+  "d2-emulation/wifi/v4/linode/concat_recap.py": "ed1bc4f82aadb42ef3f28cb6c8ea8d0e",
+  "processing/label_flows.py": "a961d578d2a2083c22aad44b9085eb7f",
+  "processing/splice_windows.py": "ccff6d6c638048d3fe88c447e882601e",
+  "processing/clean_dataset.py": "4db20aa3fc158c813026b688f3870fc4",
+  "processing/relabel_mitm.py": "7dcf8958c428126d229a94323a546413",
+  "processing/fix_flood_labels.py": "5cec39e61d7f65e415632b1353cd1b88",
+  "processing/split_pcap_windows.py": "9c1be458b3f4d6fbde0375fdb05d9571",
+  "processing/pad_frames.py": "ed2cdcf32dc6e64e5fab15cbaf8e8a30",
+  "processing/extract_features.py": "3b0cf2ec9976a34d6a71115328b69aa5",
+  "processing/rescale_time.py": "723019938cc1b1760124465f2e0baf4a",
+  "processing/verify_v6.py": "f057e4a8ad3984d570bf2494a5c2a6b0"
+ },
+ "cenario": {
+  "arquivo": "/root/testbed-d2wifi/d2-emulation/wifi/v61/nsv6-zenoh-v61.env",
+  "sha256": "23ca04a0451e0aabeed316a8678ffc97d68124728b195575e3fd4b449b4c821a",
+  "scenario_env": "# rodada 2026-12-13 01:22:38 UTC\n# cenario=/root/testbed-d2wifi/d2-emulation/wifi/v61/nsv6-zenoh-v61.env\n# repo=\nPROTO=zenoh\nDATASET_NAME=NetSecBed-wifi-v6.1\nCLEAN_SCENARIO=D2\nNNODES=3\nONLY_PROTO=1\nBASE_CAMPAIGN_FORCE=1\nBASE_CAMPAIGN_KIND=12h-proto\nSPAN=12\nNSLICES=4\nATTACKER_IMAGE=d2/attacker:v6\nDHCP=1\nREASSOC=1\nWIFI_RTT_MS=0.95\nWMEDIUMD_BIN=/opt/wmediumd-bigbuf/wmediumd\nWMD_NL_RCVBUF=262144\nFLOOD_GAP_S=20\nACCEPT_STALL=1\nACCEPT_SILENCE=1\nSIL_VOLTA_MIN_N=3\nBROKER_WIRED=1\nZENOH_UDP=1\nBROKER_IP2_OCT=110\nPROTO_NO_SKIP=1\nPROTO_NO_CAPS=1\nPROTO_EGRESS_RATES='{\"proto_fuzzer\":\"3163kbit\",\"attack_memory\":\"1271kbit\",\"attack_fragbomb\":\"76300kbit\",\"attack_keepalive\":\"3315kbit\",\"attack_sequence\":\"3677kbit\",\"attack_timestamp\":\"2299kbit\"}'\nFLOOD_ROTULOS='ATTACK-Zenoh-(FragBomb|Keepalive|Sequence|Timestamp)'\nSPLICE_SPECS='proto_attack|Zenoh-FragBomb|ATTACK-Zenoh-FragBomb||\nproto_attack|Zenoh-Keepalive|ATTACK-Zenoh-Keepalive|||recap\nproto_attack|Zenoh-Sequence|ATTACK-Zenoh-Sequence||\nproto_attack|Zenoh-Timestamp|ATTACK-Zenoh-Timestamp||'\nFLOOD_RTT_MS=0.95\nNSLICES=4\nJOBS=zenoh:1-4"
+ },
+ "prereg_sha256": "f788459327a7dd708fa79341a8d9e7377e4f7e522c18c80865d5b70c5c30d6be",
+ "wmediumd": {
+  "bin": "/opt/wmediumd-bigbuf/wmediumd",
+  "md5": "46f541b619ee3cb56f9c0b7c5ceb62e4",
+  "WMD_NL_RCVBUF": "262144"
+ },
+ "imagens": {
+  "d2/broker_zenoh_wifi": "sha256:b7756c2de0f47cb986e14a4dcf017df8d08e8818bcb54fb682f9db81e4b2cdfb",
+  "d2/node_zenohpico": "sha256:dde2f30ea3bd0b309ed80aab1fc80822251b7368c856af398ca2d557f8733806",
+  "d2/attacker:v6": "sha256:29f2d226426be460b43726aff716fd9d7d0546689146e1726b4e551ca1ab9885",
+  "d2/processing": "sha256:cde007a16c1346471e30a8ad17e87ee1b72cfd1439899d5a78ebf80e69b81b8a",
+  "d2/analysis": "sha256:b6f03d38b05e71285c1dd11ad30cf31f1e602d41c1866d0695829e71db18f5aa",
+  "eclipse/zenoh:1.10.1": "sha256:23aa45584975e623c0a52ff086099d9b8fd7628f0dab9ae87b1c159480f2eaf9"
+ },
+ "splice": {
+  "splice-zenoh-Zenoh-FragBomb.json": {
+   "tipo": "proto_attack",
+   "rotulo": "Zenoh-FragBomb",
+   "janelas": 12,
+   "removidos": {
+    "Benign": 396
+   },
+   "inseridos": {
+    "Benign": 402,
+    "Zenoh-FragBomb": 144
+   },
+   "total_saida": 12443,
+   "recaptura": "/root/runs/v6/ns-zenoh-v61/flood/zenoh/fix/flood-Zenoh-FragBomb.csv"
+  },
+  "splice-zenoh-Zenoh-Keepalive.json": {
+   "tipo": "proto_attack",
+   "rotulo": "Zenoh-Keepalive",
+   "janelas": 12,
+   "removidos": {
+    "Benign": 405
+   },
+   "inseridos": {
+    "Benign": 430,
+    "Zenoh-Keepalive": 50
+   },
+   "total_saida": 12518,
+   "recaptura": "/root/runs/v6/ns-zenoh-v61/recap/zenoh/fix/flood-Zenoh-Keepalive.csv"
+  },
+  "splice-zenoh-Zenoh-Sequence.json": {
+   "tipo": "proto_attack",
+   "rotulo": "Zenoh-Sequence",
+   "janelas": 12,
+   "removidos": {
+    "Benign": 405
+   },
+   "inseridos": {
+    "Benign": 435,
+    "Zenoh-Sequence": 99
+   },
+   "total_saida": 12647,
+   "recaptura": "/root/runs/v6/ns-zenoh-v61/flood/zenoh/fix/flood-Zenoh-Sequence.csv"
+  },
+  "splice-zenoh-Zenoh-Timestamp.json": {
+   "tipo": "proto_attack",
+   "rotulo": "Zenoh-Timestamp",
+   "janelas": 12,
+   "removidos": {
+    "Benign": 405
+   },
+   "inseridos": {
+    "Benign": 416,
+    "Zenoh-Timestamp": 104
+   },
+   "total_saida": 12762,
+   "recaptura": "/root/runs/v6/ns-zenoh-v61/flood/zenoh/fix/flood-Zenoh-Timestamp.csv"
+  }
+ },
+ "relabel_mitm": {
+  "fluxos": 12293,
+  "rerrotulados_Benign_para_MitM": 0,
+  "macs_do_atacante": {
+   "1": {
+    "00:02:00:65:03:02": 44
+   },
+   "2": {
+    "00:02:00:66:03:02": 41
+   },
+   "3": {
+    "00:02:00:67:03:02": 40
+   },
+   "4": {
+    "00:02:00:68:03:02": 39
+   }
+  }
+ }
+}
