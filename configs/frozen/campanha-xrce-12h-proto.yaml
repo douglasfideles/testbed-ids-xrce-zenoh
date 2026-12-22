@@ -1,0 +1,931 @@
+# Campanha 3 DIAS (1 dia/protocolo) — GERADO por gen_campaign_3d.py (determinístico).
+# Janelas de ATAQUE só; BENIGN = complemento (todo instante fora destas janelas).
+# Repetições calibradas pelo perfil de fluxo (ensaio 2026-10-24):
+#   POBRES (Recon/MitM/DiscoveryFlood)=40x ; RICAS (Scan=6,Fuzzing=8,DoS-L=6,DoS-H=6).
+# §1: rodar com SÓ o broker XRCE-DDS ativo; FILTRAR os nós do outro protocolo na captura:
+#   acrescentar ao BPF do tcpdump: 'and not host 192.168.0.107/108/109'
+# GUARDA de rótulo = 2s: na extração, ATTACK só em [inicio+g, fim-g];
+#   descartar as bandas [±g] das bordas (transição/skew); BENIGN = fora das bandas.
+# Semente=20261024 (o IoTZoo espelha com a MESMA ordem/tempos).
+campanha: XRCE-DDS-3D
+protocolo: xrce
+gateway_ip: 192.168.0.101
+atacante_ip: 192.168.0.102
+guarda_s: 2
+captura:
+  interface: wlan0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 192.168.0.107/108/109
+ataques:
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 13:58:00'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 15:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 16:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 17:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 18:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 19:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 20:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 21:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 22:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 23:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 00:57:59'
+  duracao_min: 2
+  bin: attack_entity_flood
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-EntityFlood
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:06:34'
+  duracao_min: 2
+  bin: attack_discovery_poison
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:15:08'
+  duracao_min: 2
+  bin: attack_time_desync
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-TimeDesync
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:23:42'
+  duracao_min: 2
+  bin: attack_udp_dos
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-UdpDos
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:32:17'
+  duracao_min: 2
+  bin: attack_malformed_inject
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-MalformedInject
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:40:51'
+  duracao_min: 2
+  bin: attack_session_hijack
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-SessionHijack
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-19 01:49:25'
+  duracao_min: 2
+  bin: attack_fragment_abuse
+  alvo: 192.168.0.101
+  porta: 8888
+  args:
+  - 192.168.0.101
+  - 8888
+  rotulo: ATTACK-XRCE-FragmentAbuse

@@ -1,0 +1,22 @@
+# Sessão PURAMENTE NORMAL (baseline) — "dia benigno" do modelo CICIDS.
+# O atacante (.102) fica OCIOSO o tempo todo; só os 6 ESP32 publicam telemetria.
+# Serve de linha de base rotulada (BENIGN) p/ treinar/avaliar o IDS e p/ o IoTZoo
+# espelhar o perfil normal 1:1. Agnóstica de protocolo (vale p/ XRCE e Zenoh — basta
+# capturar com o broker correspondente no ar). Ajuste a duração conforme a sessão.
+
+campanha: BENIGNA
+protocolo: ambos
+gateway_ip: "192.168.0.101"
+atacante_ip: "192.168.0.102"
+
+captura:
+  interface: wlan0
+  rotacao: horaria
+  destino: /mnt/capture/pcaps
+
+ataques:
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 09:00:00"
+    duracao_min: 720               # 12 h de baseline normal (ajustável)
+    rotulo: BENIGN

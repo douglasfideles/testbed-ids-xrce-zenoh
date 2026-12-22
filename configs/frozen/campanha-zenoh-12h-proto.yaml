@@ -1,0 +1,811 @@
+# Campanha 3 DIAS (1 dia/protocolo) — GERADO por gen_campaign_3d.py (determinístico).
+# Janelas de ATAQUE só; BENIGN = complemento (todo instante fora destas janelas).
+# Repetições calibradas pelo perfil de fluxo (ensaio 2026-10-24):
+#   POBRES (Recon/MitM/DiscoveryFlood)=40x ; RICAS (Scan=6,Fuzzing=8,DoS-L=6,DoS-H=6).
+# §1: rodar com SÓ o broker Zenoh ativo; FILTRAR os nós do outro protocolo na captura:
+#   acrescentar ao BPF do tcpdump: 'and not host 192.168.0.103/105/106'
+# GUARDA de rótulo = 2s: na extração, ATTACK só em [inicio+g, fim-g];
+#   descartar as bandas [±g] das bordas (transição/skew); BENIGN = fora das bandas.
+# Semente=20261024 (o IoTZoo espelha com a MESMA ordem/tempos).
+campanha: Zenoh-3D
+protocolo: zenoh
+gateway_ip: 192.168.0.101
+atacante_ip: 192.168.0.102
+guarda_s: 2
+captura:
+  interface: wlan0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 192.168.0.103/105/106
+ataques:
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 20:30:38'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 20:38:48'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 20:46:59'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 20:55:10'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:03:21'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:11:32'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:19:43'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:27:54'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:36:05'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:44:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 21:52:27'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:00:38'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:08:48'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:16:59'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:25:10'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:33:21'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:41:32'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:49:43'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 22:57:54'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:06:05'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:14:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:22:27'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:30:38'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:38:48'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:46:59'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-17 23:55:10'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:03:21'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:11:32'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:19:43'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:27:54'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:36:05'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:44:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 00:52:27'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:00:38'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:08:48'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:16:59'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:25:10'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:33:21'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:41:32'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:49:43'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 01:57:54'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:06:05'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:14:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:22:27'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:30:38'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:38:48'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:46:59'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 02:55:10'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:03:21'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:11:32'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:19:43'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:27:54'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:36:05'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:44:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 03:52:27'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:00:38'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:08:48'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:16:59'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:25:10'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:33:21'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:41:32'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:49:43'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 04:57:54'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:06:05'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:14:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:22:27'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:30:38'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:38:48'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:46:59'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 05:55:10'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:03:21'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:11:32'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:19:43'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:27:54'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:36:05'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:44:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 06:52:27'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:00:38'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:08:48'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:16:59'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:25:10'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:33:21'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:41:32'
+  duracao_min: 2
+  bin: attack_timestamp
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Timestamp
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:49:43'
+  duracao_min: 2
+  bin: attack_fragbomb
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-FragBomb
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 07:57:54'
+  duracao_min: 2
+  bin: attack_sequence
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Sequence
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 08:06:05'
+  duracao_min: 2
+  bin: attack_keepalive
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Keepalive
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 08:14:16'
+  duracao_min: 2
+  bin: attack_memory
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 4
+  rotulo: ATTACK-Zenoh-Memory
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 08:22:27'
+  duracao_min: 2
+  bin: proto_fuzzer
+  alvo: 192.168.0.101
+  porta: 7447
+  arg3: 5000000
+  rotulo: ATTACK-Zenoh-ProtoFuzz

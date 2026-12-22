@@ -1,0 +1,103 @@
+# Ensaio curto (gerado) — valida o fluxo destacado ponta-a-ponta. Apagar depois.
+campanha: ENSAIO-XRCE
+protocolo: xrce
+gateway_ip: 192.168.0.101
+gateway_porta: 8888
+atacante_ip: 192.168.0.102
+captura:
+  interface: wlan0
+  destino: /mnt/capture/pcaps
+ataques:
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:22:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-10-24 23:23:00'
+  duracao_min: 1
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:24:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-10-24 23:25:00'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:27:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-10-24 23:28:00'
+  duracao_min: 1
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:29:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-10-24 23:30:00'
+  duracao_min: 1
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:31:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-10-24 23:32:00'
+  duracao_min: 1
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:33:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-10-24 23:34:00'
+  duracao_min: 1
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:35:00'
+  duracao_min: 1
+  rotulo: BENIGN
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-10-24 23:36:00'
+  duracao_min: 1
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 5000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: benign
+  ferramenta: '-'
+  inicio: '2026-10-24 23:37:00'
+  duracao_min: 1
+  rotulo: BENIGN

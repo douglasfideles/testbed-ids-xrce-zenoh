@@ -1,0 +1,280 @@
+inicio,fim,protocolo,tipo,ferramenta,alvo,porta,rotulo
+2026-11-28T11:25:02,2026-11-28T11:27:06,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T11:32:44,2026-11-28T11:34:44,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T11:40:29,2026-11-28T11:42:31,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T11:48:13,2026-11-28T11:50:13,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T11:55:58,2026-11-28T11:58:02,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T12:03:42,2026-11-28T12:05:42,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T12:11:27,2026-11-28T12:13:28,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T12:19:11,2026-11-28T12:21:12,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T12:26:56,2026-11-28T12:29:00,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T12:34:40,2026-11-28T12:36:40,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T12:42:25,2026-11-28T12:44:25,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-28T12:50:09,2026-11-28T12:52:10,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T12:57:54,2026-11-28T12:59:54,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T13:05:38,2026-11-28T13:07:38,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-28T13:13:23,2026-11-28T13:15:23,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-28T13:21:07,2026-11-28T13:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-28T13:28:52,2026-11-28T13:30:56,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T13:36:36,2026-11-28T13:38:36,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T13:44:21,2026-11-28T13:46:26,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T13:52:05,2026-11-28T13:54:05,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T13:59:50,2026-11-28T14:01:54,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T14:07:34,2026-11-28T14:09:34,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T14:15:19,2026-11-28T14:17:22,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T14:23:03,2026-11-28T14:25:03,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T14:30:48,2026-11-28T14:32:52,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T14:38:32,2026-11-28T14:40:32,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T14:46:17,2026-11-28T14:48:20,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T14:54:01,2026-11-28T14:56:01,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T15:01:46,2026-11-28T15:03:50,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T15:09:30,2026-11-28T15:11:30,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T15:17:15,2026-11-28T15:19:16,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T15:24:59,2026-11-28T15:26:59,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T15:32:44,2026-11-28T15:34:48,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T15:40:29,2026-11-28T15:42:29,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T15:48:13,2026-11-28T15:50:13,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-28T15:55:58,2026-11-28T15:58:02,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T16:03:42,2026-11-28T16:05:42,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T16:11:27,2026-11-28T16:13:31,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T16:19:11,2026-11-28T16:21:11,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T16:26:56,2026-11-28T16:29:01,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T16:34:40,2026-11-28T16:36:40,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T16:42:25,2026-11-28T16:44:29,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T16:50:09,2026-11-28T16:52:09,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T16:57:54,2026-11-28T16:59:55,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T17:05:38,2026-11-28T17:07:38,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T17:13:23,2026-11-28T17:15:24,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-28T17:21:07,2026-11-28T17:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-28T17:28:52,2026-11-28T17:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-28T17:36:36,2026-11-28T17:38:40,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T17:44:21,2026-11-28T17:46:21,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T17:52:05,2026-11-28T17:54:06,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T17:59:50,2026-11-28T18:01:50,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T18:07:34,2026-11-28T18:09:38,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T18:15:19,2026-11-28T18:17:19,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T18:23:03,2026-11-28T18:25:06,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T18:30:48,2026-11-28T18:32:48,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T18:38:32,2026-11-28T18:40:36,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T18:46:17,2026-11-28T18:48:17,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T18:54:01,2026-11-28T18:56:01,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-28T19:01:46,2026-11-28T19:03:46,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T19:09:30,2026-11-28T19:11:30,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T19:17:15,2026-11-28T19:19:19,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T19:24:59,2026-11-28T19:26:59,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T19:32:44,2026-11-28T19:34:50,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T19:40:29,2026-11-28T19:42:29,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T19:48:13,2026-11-28T19:50:17,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T19:55:58,2026-11-28T19:57:58,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T20:03:42,2026-11-28T20:05:42,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T20:11:27,2026-11-28T20:13:27,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T20:19:11,2026-11-28T20:21:15,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T20:26:56,2026-11-28T20:28:56,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T20:34:40,2026-11-28T20:36:42,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T20:42:25,2026-11-28T20:44:25,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T20:50:09,2026-11-28T20:52:13,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T20:57:54,2026-11-28T20:59:54,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T21:05:38,2026-11-28T21:07:39,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T21:13:23,2026-11-28T21:15:23,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T21:21:07,2026-11-28T21:23:09,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-28T21:28:52,2026-11-28T21:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-28T21:36:36,2026-11-28T21:38:36,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-28T21:44:21,2026-11-28T21:46:25,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T21:52:05,2026-11-28T21:54:05,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T21:59:50,2026-11-28T22:01:50,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-28T22:07:34,2026-11-28T22:09:36,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T22:15:19,2026-11-28T22:17:19,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T22:23:03,2026-11-28T22:25:07,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T22:30:48,2026-11-28T22:32:48,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T22:38:32,2026-11-28T22:40:33,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T22:46:17,2026-11-28T22:48:17,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T22:54:01,2026-11-28T22:56:05,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T23:01:46,2026-11-28T23:03:46,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T23:09:30,2026-11-28T23:11:33,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T23:17:15,2026-11-28T23:19:15,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T23:24:59,2026-11-28T23:27:03,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-28T23:32:44,2026-11-28T23:34:44,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-28T23:40:29,2026-11-28T23:42:33,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-28T23:48:13,2026-11-28T23:50:13,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-28T23:55:58,2026-11-28T23:58:02,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T00:03:42,2026-11-29T00:05:42,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T00:11:27,2026-11-29T00:13:28,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T00:19:11,2026-11-29T00:21:11,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T00:26:56,2026-11-29T00:29:00,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T00:34:40,2026-11-29T00:36:40,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T00:42:25,2026-11-29T00:44:25,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T00:50:09,2026-11-29T00:52:11,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T00:57:54,2026-11-29T00:59:54,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T01:05:38,2026-11-29T01:07:40,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T01:13:23,2026-11-29T01:15:23,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T01:21:07,2026-11-29T01:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T01:28:52,2026-11-29T01:30:56,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T01:36:36,2026-11-29T01:38:36,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T01:44:21,2026-11-29T01:46:21,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T01:52:05,2026-11-29T01:54:06,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T01:59:50,2026-11-29T02:01:54,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T02:07:34,2026-11-29T02:09:34,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T02:15:19,2026-11-29T02:17:23,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T02:23:03,2026-11-29T02:25:03,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T02:30:48,2026-11-29T02:32:52,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T02:38:32,2026-11-29T02:40:32,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T02:46:17,2026-11-29T02:48:19,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T02:54:01,2026-11-29T02:56:01,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T03:01:46,2026-11-29T03:03:50,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T03:09:30,2026-11-29T03:11:30,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T03:17:15,2026-11-29T03:19:21,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T03:24:59,2026-11-29T03:26:59,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T03:32:44,2026-11-29T03:34:48,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T03:40:29,2026-11-29T03:42:29,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T03:48:13,2026-11-29T03:50:13,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T03:55:58,2026-11-29T03:57:59,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T04:03:42,2026-11-29T04:05:42,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T04:11:27,2026-11-29T04:13:31,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T04:19:11,2026-11-29T04:21:11,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T04:26:56,2026-11-29T04:28:56,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T04:34:40,2026-11-29T04:36:40,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T04:42:25,2026-11-29T04:44:29,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T04:50:09,2026-11-29T04:52:09,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T04:57:54,2026-11-29T04:59:56,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T05:05:38,2026-11-29T05:07:38,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T05:13:23,2026-11-29T05:15:26,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T05:21:07,2026-11-29T05:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T05:28:52,2026-11-29T05:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T05:36:36,2026-11-29T05:38:40,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T05:44:21,2026-11-29T05:46:21,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T05:52:05,2026-11-29T05:54:09,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T05:59:50,2026-11-29T06:01:50,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T06:07:34,2026-11-29T06:09:38,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T06:15:19,2026-11-29T06:17:19,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T06:23:03,2026-11-29T06:25:05,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T06:30:48,2026-11-29T06:32:48,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T06:38:32,2026-11-29T06:40:36,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T06:46:17,2026-11-29T06:48:17,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T06:54:01,2026-11-29T06:56:01,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T07:01:46,2026-11-29T07:03:50,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T07:09:30,2026-11-29T07:11:30,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T07:17:15,2026-11-29T07:19:19,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T07:24:59,2026-11-29T07:26:59,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T07:32:44,2026-11-29T07:34:45,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T07:40:29,2026-11-29T07:42:29,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T07:48:13,2026-11-29T07:50:17,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T07:55:58,2026-11-29T07:57:58,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T08:03:42,2026-11-29T08:05:42,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T08:11:27,2026-11-29T08:13:27,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T08:19:11,2026-11-29T08:21:15,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T08:26:56,2026-11-29T08:28:56,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T08:34:40,2026-11-29T08:36:40,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T08:42:25,2026-11-29T08:44:25,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T08:50:09,2026-11-29T08:52:13,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T08:57:54,2026-11-29T08:59:54,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T09:05:38,2026-11-29T09:07:38,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T09:13:23,2026-11-29T09:15:23,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T09:21:07,2026-11-29T09:23:09,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T09:28:52,2026-11-29T09:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T09:36:36,2026-11-29T09:38:36,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T09:44:21,2026-11-29T09:46:25,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T09:52:05,2026-11-29T09:54:05,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T09:59:50,2026-11-29T10:01:50,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T10:07:34,2026-11-29T10:09:34,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T10:15:19,2026-11-29T10:17:19,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T10:23:03,2026-11-29T10:25:07,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T10:30:48,2026-11-29T10:32:48,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T10:38:32,2026-11-29T10:40:33,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T10:46:17,2026-11-29T10:48:17,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T10:54:01,2026-11-29T10:56:05,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T11:01:46,2026-11-29T11:03:46,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T11:09:30,2026-11-29T11:11:31,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T11:17:15,2026-11-29T11:19:15,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T11:24:59,2026-11-29T11:27:03,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T11:32:44,2026-11-29T11:34:44,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T11:40:29,2026-11-29T11:42:32,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T11:48:13,2026-11-29T11:50:13,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T11:55:58,2026-11-29T11:58:02,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T12:03:42,2026-11-29T12:05:42,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T12:11:27,2026-11-29T12:13:28,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T12:19:11,2026-11-29T12:21:11,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T12:26:56,2026-11-29T12:29:00,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T12:34:40,2026-11-29T12:36:40,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T12:42:25,2026-11-29T12:44:25,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T12:50:09,2026-11-29T12:52:10,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T12:57:54,2026-11-29T12:59:54,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T13:05:38,2026-11-29T13:07:40,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T13:13:23,2026-11-29T13:15:23,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T13:21:07,2026-11-29T13:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T13:28:52,2026-11-29T13:30:56,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T13:36:36,2026-11-29T13:38:36,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T13:44:21,2026-11-29T13:46:25,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T13:52:05,2026-11-29T13:54:05,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T13:59:50,2026-11-29T14:01:54,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T14:07:34,2026-11-29T14:09:34,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T14:15:19,2026-11-29T14:17:21,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T14:23:03,2026-11-29T14:25:03,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T14:30:48,2026-11-29T14:32:52,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T14:38:32,2026-11-29T14:40:32,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T14:46:17,2026-11-29T14:48:19,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T14:54:01,2026-11-29T14:56:01,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T15:01:46,2026-11-29T15:03:50,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T15:09:30,2026-11-29T15:11:30,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T15:17:15,2026-11-29T15:19:16,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T15:24:59,2026-11-29T15:26:59,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T15:32:44,2026-11-29T15:34:48,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T15:40:29,2026-11-29T15:42:29,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T15:48:13,2026-11-29T15:50:13,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T15:55:58,2026-11-29T15:58:00,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T16:03:42,2026-11-29T16:05:42,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T16:11:27,2026-11-29T16:13:31,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T16:19:11,2026-11-29T16:21:11,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T16:26:56,2026-11-29T16:28:59,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T16:34:40,2026-11-29T16:36:40,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T16:42:25,2026-11-29T16:44:29,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T16:50:09,2026-11-29T16:52:09,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T16:57:54,2026-11-29T16:59:55,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T17:05:38,2026-11-29T17:07:38,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T17:13:23,2026-11-29T17:15:23,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T17:21:07,2026-11-29T17:23:07,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T17:28:52,2026-11-29T17:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T17:36:36,2026-11-29T17:38:40,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T17:44:21,2026-11-29T17:46:21,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T17:52:05,2026-11-29T17:54:07,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T17:59:50,2026-11-29T18:01:50,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T18:07:34,2026-11-29T18:09:38,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T18:15:19,2026-11-29T18:17:19,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T18:23:03,2026-11-29T18:25:04,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T18:30:48,2026-11-29T18:32:48,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T18:38:32,2026-11-29T18:40:36,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T18:46:17,2026-11-29T18:48:17,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T18:54:01,2026-11-29T18:56:01,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T19:01:46,2026-11-29T19:03:48,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T19:09:30,2026-11-29T19:11:30,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T19:17:15,2026-11-29T19:19:19,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T19:24:59,2026-11-29T19:26:59,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T19:32:44,2026-11-29T19:34:44,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T19:40:29,2026-11-29T19:42:29,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T19:48:13,2026-11-29T19:50:17,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T19:55:58,2026-11-29T19:57:58,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T20:03:42,2026-11-29T20:05:43,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T20:11:27,2026-11-29T20:13:27,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T20:19:11,2026-11-29T20:21:15,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T20:26:56,2026-11-29T20:28:56,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T20:34:40,2026-11-29T20:36:42,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T20:42:25,2026-11-29T20:44:25,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T20:50:09,2026-11-29T20:52:13,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T20:57:54,2026-11-29T20:59:54,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T21:05:38,2026-11-29T21:07:39,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T21:13:23,2026-11-29T21:15:23,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T21:21:07,2026-11-29T21:23:08,Zenoh,port_scan,nmap,192.168.0.101,,ATTACK-Scan
+2026-11-29T21:28:52,2026-11-29T21:30:52,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Light
+2026-11-29T21:36:36,2026-11-29T21:38:36,Zenoh,dos_flood,hping3,192.168.0.101,7447,ATTACK-DoS-Heavy
+2026-11-29T21:44:21,2026-11-29T21:46:25,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T21:52:05,2026-11-29T21:54:05,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T21:59:50,2026-11-29T22:01:50,Zenoh,fuzzing,socket,192.168.0.101,7447,ATTACK-Fuzzing
+2026-11-29T22:07:34,2026-11-29T22:09:35,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T22:15:19,2026-11-29T22:17:19,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T22:23:03,2026-11-29T22:25:07,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T22:30:48,2026-11-29T22:32:48,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T22:38:32,2026-11-29T22:40:39,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T22:46:17,2026-11-29T22:48:17,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood
+2026-11-29T22:54:01,2026-11-29T22:56:05,Zenoh,mitm_arp,arpspoof,"['192.168.0.107', '192.168.0.101']",,ATTACK-MitM
+2026-11-29T23:01:46,2026-11-29T23:03:46,Zenoh,rogue_publisher,zenoh-py,rede-benigna,,ATTACK-RoguePublisher
+2026-11-29T23:09:30,2026-11-29T23:11:33,Zenoh,host_discovery,nmap,192.168.0.0/24,,ATTACK-Recon
+2026-11-29T23:17:15,2026-11-29T23:19:15,Zenoh,discovery_flood,socket,224.0.0.224,,ATTACK-DiscoveryFlood

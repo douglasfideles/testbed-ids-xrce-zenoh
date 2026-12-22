@@ -1,0 +1,2185 @@
+# Cronograma CLÁSSICO XRCE-DDS, 36 h, 279 janelas: o que o D1 run4 executou (T0 2026-11-01 20:45:00 BRT).
+# RECONSTRUÍDO por configs/rebuild_classic_schedule.py a partir das 12 fatias de d2-emulation/runs/d2-n12-v2/xrce.
+# NÃO editar à mão; para outro T0 use configs/shift_campaign.py.
+campanha: XRCE-DDS-3D
+protocolo: xrce
+gateway_ip: 192.168.0.101
+atacante_ip: 192.168.0.102
+guarda_s: 2
+captura:
+  interface: wlan0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 192.168.0.107/108/109
+ataques:
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 20:45:00'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 20:52:44'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 21:00:29'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 21:08:13'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 21:15:58'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 21:23:42'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 21:31:27'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 21:39:11'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 21:46:56'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 21:54:40'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 22:02:25'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-01 22:10:09'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 22:17:54'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-01 22:25:38'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-01 22:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-01 22:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 22:48:52'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 22:56:36'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 23:04:21'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 23:12:05'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 23:19:50'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 23:27:34'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 23:35:19'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 23:43:03'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 23:50:48'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 23:58:32'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 00:06:17'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 00:14:01'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 00:21:46'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 00:29:30'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 00:37:15'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 00:44:59'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 00:52:44'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 01:00:29'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 01:08:13'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 01:15:58'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 01:23:42'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 01:31:27'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 01:39:11'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 01:46:56'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 01:54:40'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 02:02:25'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 02:10:09'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 02:17:54'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 02:25:38'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 02:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 02:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 02:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 02:56:36'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 03:04:21'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 03:12:05'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 03:19:50'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 03:27:34'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 03:35:19'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 03:43:03'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 03:50:48'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 03:58:32'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 04:06:17'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 04:14:01'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 04:21:46'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 04:29:30'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 04:37:15'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 04:44:59'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 04:52:44'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 05:00:29'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 05:08:13'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 05:15:58'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 05:23:42'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 05:31:27'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 05:39:11'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 05:46:56'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 05:54:40'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 06:02:25'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 06:10:09'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 06:17:54'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 06:25:38'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 06:33:23'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 06:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 06:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 06:56:36'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 07:04:21'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 07:12:05'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 07:19:50'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 07:27:34'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 07:35:19'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 07:43:03'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 07:50:48'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 07:58:32'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 08:06:17'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 08:14:01'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 08:21:46'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 08:29:30'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 08:37:15'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 08:44:59'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 08:52:44'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 09:00:29'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 09:08:13'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 09:15:58'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 09:23:42'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 09:31:27'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 09:39:11'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 09:46:56'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 09:54:40'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 10:02:25'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 10:10:09'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 10:17:54'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 10:25:38'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 10:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 10:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 10:48:52'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 10:56:36'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 11:04:21'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 11:12:05'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 11:19:50'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 11:27:34'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 11:35:19'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 11:43:03'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 11:50:48'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 11:58:32'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 12:06:17'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 12:14:01'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 12:21:46'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 12:29:30'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 12:37:15'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 12:44:59'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 12:52:44'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 13:00:29'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 13:08:13'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 13:15:58'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 13:23:42'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 13:31:27'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 13:39:11'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 13:46:56'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 13:54:40'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 14:02:25'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 14:10:09'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 14:17:54'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 14:25:38'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 14:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 14:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 14:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 14:56:36'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 15:04:21'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 15:12:05'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 15:19:50'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 15:27:34'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 15:35:19'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 15:43:03'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 15:50:48'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 15:58:32'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 16:06:17'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 16:14:01'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 16:21:46'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 16:29:30'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 16:37:15'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 16:44:59'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 16:52:44'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 17:00:29'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 17:08:13'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 17:15:58'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 17:23:42'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 17:31:27'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 17:39:11'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 17:46:56'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 17:54:40'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 18:02:25'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 18:10:09'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 18:17:54'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 18:25:38'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 18:33:23'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 18:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 18:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 18:56:36'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 19:04:21'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 19:12:05'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 19:19:50'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 19:27:34'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 19:35:19'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 19:43:03'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 19:50:48'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 19:58:32'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 20:06:17'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 20:14:01'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 20:21:46'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 20:29:30'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 20:37:15'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 20:44:59'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 20:52:44'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 21:00:29'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 21:08:13'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 21:15:58'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 21:23:42'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 21:31:27'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 21:39:11'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 21:46:56'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 21:54:40'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 22:02:25'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-02 22:10:09'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 22:17:54'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 22:25:38'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-02 22:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-02 22:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 22:48:52'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 22:56:36'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 23:04:21'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 23:12:05'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 23:19:50'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 23:27:34'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-02 23:35:19'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-02 23:43:03'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-02 23:50:48'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-02 23:58:32'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 00:06:17'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 00:14:01'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 00:21:46'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 00:29:30'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 00:37:15'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 00:44:59'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 00:52:44'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 01:00:29'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 01:08:13'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-03 01:15:58'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 01:23:42'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 01:31:27'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 01:39:11'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 01:46:56'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 01:54:40'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 02:02:25'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 02:10:09'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 02:17:54'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 02:25:38'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-03 02:33:23'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-03 02:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-03 02:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 02:56:36'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 03:04:21'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 03:12:05'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 03:19:50'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 03:27:34'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 03:35:19'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 03:43:03'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 03:50:48'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 03:58:32'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 04:06:17'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 04:14:01'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-03 04:21:46'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 04:29:30'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 04:37:15'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 04:44:59'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 04:52:44'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 05:00:29'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 05:08:13'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 05:15:58'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 05:23:42'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 05:31:27'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 05:39:11'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 05:46:56'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 05:54:40'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 06:02:25'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 06:10:09'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 06:17:54'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 06:25:38'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 06:33:23'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-03 06:41:07'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-03 06:48:52'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-03 06:56:36'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 07:04:21'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 07:12:05'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 07:19:50'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-03 07:27:34'
+  duracao_min: 2
+  alvo: 192.168.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 07:35:19'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 07:43:03'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 07:50:48'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 07:58:32'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 08:06:17'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-03 08:14:01'
+  duracao_min: 2
+  rede: 192.168.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-03 08:21:46'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 192.168.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-03 08:29:30'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-03 08:37:15'
+  duracao_min: 2
+  alvo_par:
+  - 192.168.0.103
+  - 192.168.0.101
+  rotulo: ATTACK-MitM

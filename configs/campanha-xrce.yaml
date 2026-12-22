@@ -1,0 +1,119 @@
+# Cronograma da campanha XRCE-DDS — "plano como arquivo".
+# O orquestrador (attacks/orchestrator.py, roda no Orange .102) lê isto, dispara cada
+# janela na sua hora e grava o log de rótulos (início/fim/tipo/alvo/timestamp).
+#
+# SESSÕES normal × sob ataque: janelas BENIGN (atacante OCIOSO, só os 6 ESP32 publicando)
+# intercalam as janelas de ATAQUE — modelo CICIDS. O dataset fica com segmentos rotulados
+# dos dois tipos; o IoTZoo espelha a MESMA linha do tempo 1:1 (real×emulado).
+#
+# DESENHO (híbrido): as 6 CLASSES de ataque são IDÊNTICAS à campanha Zenoh (mesmos tipos/
+# rótulos = comparação justa). Só a INSTÂNCIA muda p/ mirar a superfície real do protocolo:
+# porta/transporte do DoS, porta do fuzzing (parser XRCE) e multicast de descoberta (RTPS
+# SPDP 239.255.0.1:7400). Fundamentação: DDS-Builder (ERRC/WRSeg 2024) — CWE-20 (entrada
+# imprópria) é a fraqueza crítica do DDS (impactos DoS/RCE); daí fuzzing + DoS no núcleo.
+
+campanha: XRCE-DDS
+protocolo: xrce
+gateway_ip: "192.168.0.101"        # Pi 4 (Agent) — alvo dos ataques
+gateway_porta: 8888                # Agent XRCE (UDP)
+gateway_transporte: udp
+atacante_ip: "192.168.0.102"       # Orange Pi
+
+captura:
+  interface: wlan0
+  rotacao: horaria
+  destino: /mnt/capture/pcaps
+
+ataques:
+  - tipo: benign                    # baseline NORMAL (atacante ocioso)
+    ferramenta: "-"
+    inicio: "2026-XX-XX 09:00:00"
+    duracao_min: 90
+    rotulo: BENIGN
+  - tipo: host_discovery            # 1. recon (IDÊNTICO ao Zenoh)
+    ferramenta: nmap
+    inicio: "2026-XX-XX 10:30:00"
+    duracao_min: 60
+    rede: "192.168.0.0/24"
+    rotulo: ATTACK-Recon
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 11:30:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: port_scan                 # 2. varredura de portas (IDÊNTICO ao Zenoh)
+    ferramenta: nmap
+    inicio: "2026-XX-XX 12:00:00"
+    duracao_min: 120
+    alvo: "192.168.0.101"
+    rotulo: ATTACK-Scan
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 14:00:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: mitm_arp                  # 3. interceptação ARP no L2 (IDÊNTICO ao Zenoh)
+    ferramenta: arpspoof
+    inicio: "2026-XX-XX 14:30:00"
+    duracao_min: 120
+    alvo_par: ["192.168.0.103", "192.168.0.101"]   # xrce-1 <-> Pi (mesmo L2)
+    rotulo: ATTACK-MitM
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 16:30:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: fuzzing                   # 4. entrada malformada no Agent (CWE-20)
+    ferramenta: socket
+    inicio: "2026-XX-XX 17:00:00"
+    duracao_min: 90
+    alvo: "192.168.0.101"
+    porta: 8888
+    transporte: udp                 # Agent XRCE fala UDP
+    rotulo: ATTACK-Fuzzing
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 18:30:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: discovery_flood           # 5. abuso do discovery DDS (RTPS SPDP)
+    ferramenta: socket
+    inicio: "2026-XX-XX 19:00:00"
+    duracao_min: 60
+    multicast_addr: "239.255.0.1"   # RTPS SPDP (visto no pcap do Agent)
+    multicast_porta: 7400
+    rotulo: ATTACK-DiscoveryFlood
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 20:00:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: dos_flood                 # 6a. DoS LEVE (detectável, NÃO degrada o serviço)
+    ferramenta: hping3
+    inicio: "2026-XX-XX 20:30:00"
+    duracao_min: 90
+    alvo: "192.168.0.101"
+    porta: 8888
+    transporte: udp
+    taxa_pps: 500                   # leve: ~16x o benigno, mas sem derrubar (validado no piloto)
+    rotulo: ATTACK-DoS-Light
+  - tipo: benign
+    ferramenta: "-"
+    inicio: "2026-XX-XX 22:00:00"
+    duracao_min: 30
+    rotulo: BENIGN
+  - tipo: dos_flood                 # 6b. DoS PESADO (taxa alta — degrada o serviço)
+    ferramenta: hping3
+    inicio: "2026-XX-XX 22:30:00"
+    duracao_min: 60
+    alvo: "192.168.0.101"
+    porta: 8888
+    transporte: udp
+    taxa_pps: 5000                  # pesado: ABAIXO do teto do Orange (~5857pps medido) p/ ser
+                                    # DETERMINÍSTICO (IoTZoo espelha). Validado: degrada ~13% o benigno
+    rotulo: ATTACK-DoS-Heavy
+  - tipo: benign                    # baseline NORMAL de encerramento
+    ferramenta: "-"
+    inicio: "2026-XX-XX 23:30:00"
+    duracao_min: 30
+    rotulo: BENIGN

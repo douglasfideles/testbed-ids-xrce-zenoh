@@ -1,0 +1,2 @@
+inicio,fim,protocolo,tipo,ferramenta,alvo,porta,rotulo
+2026-11-19T19:22:45,2026-11-19T19:25:00,XRCE-DDS,proto_attack,netsecbed,192.168.0.102,7400,ATTACK-XRCE-DiscoveryPoison
