@@ -1,0 +1,52 @@
+campanha: XRCE-DDS-3D-PILOTO-V6
+protocolo: xrce
+gateway_ip: 10.0.0.101
+atacante_ip: 10.0.0.102
+guarda_s: 2
+captura:
+  interface: eth0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 10.0.0.107/108/109
+ataques:
+- tipo: benign
+  ferramenta: none
+  inicio: '2026-12-11 00:00:00'
+  duracao_min: 2
+  rotulo: BENIGN
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 19:02:01'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 407.0
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 19:32:59'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 407.0
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 20:03:57'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 407.0
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 21:05:53'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 407.0
+wifi_rtt_ms: 3.65
+pilot_gap_s: 345.0
+time_scale: 1
+t_end_real: '2026-12-13 06:46:32'
+fatia: 1/1

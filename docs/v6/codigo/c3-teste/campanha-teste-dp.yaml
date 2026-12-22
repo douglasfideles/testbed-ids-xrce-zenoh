@@ -1,0 +1,19 @@
+# Campanha CURTA de teste do c3 (v6): 1 janela de DiscoveryPoison XRCE, copiada da campanha congelada
+# configs/frozen/campanha-xrce-12h-proto.yaml (1a janela de DP) com os IPs trocados para a rede de teste.
+# Sem wifi_rtt_ms (sem netem): o teste olha bytes e resposta, nao tempo.
+campanha: teste-c3-v6-discpoison
+protocolo: xrce
+gateway_ip: 172.31.253.101
+atacante_ip: 172.31.253.102
+guarda_s: 2
+ataques:
+- tipo: proto_attack
+  ferramenta: netsecbed
+  inicio: '2026-11-18 14:06:34'
+  duracao_min: 0.5
+  bin: attack_discovery_poison
+  alvo: 172.31.253.101
+  porta: 8888
+  args:
+  - 172.31.253.102
+  rotulo: ATTACK-XRCE-DiscoveryPoison

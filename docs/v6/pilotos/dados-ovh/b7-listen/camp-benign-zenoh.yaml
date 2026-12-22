@@ -1,0 +1,11 @@
+campanha: B7-LISTEN-zenoh-BENIGN
+protocolo: zenoh
+gateway_ip: 10.0.1.101
+guarda_s: 2
+time_scale: 1
+wifi_rtt_ms: 0.33
+ataques:
+- tipo: benign
+  ferramenta: none
+  duracao_min: 1
+  rotulo: BENIGN-PILOT

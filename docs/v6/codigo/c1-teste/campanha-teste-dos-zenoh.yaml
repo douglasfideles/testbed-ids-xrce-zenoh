@@ -1,0 +1,70 @@
+# Campanha CURTA de teste do c1 (v6): 2 DoS-Heavy + 2 DoS-Light Zenoh intercaladas, gerada por
+# gen_campaign_emu.sh com DOS_RTT_JITTER_MS=0.8 DOS_RTT_DIST=paretonormal DOS_DELAY_CURVE=477:2.4,1797:3.1
+# FLOOD_GAP_S=20 WIFI_RTT_MS=0.33 (valores ILUSTRATIVOS, não calibrados: o P2 decide); pilot_gap_s=3 só p/ o teste.
+campanha: teste-c1-v6-dos-zenoh
+protocolo: zenoh
+gateway_ip: 10.0.1.101
+atacante_ip: 10.0.1.102
+guarda_s: 2
+captura:
+  interface: eth0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 10.0.1.103/105/106
+ataques:
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 01:56:07'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+  taxa_pps_efetiva: 1797.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 01:48:23'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+  taxa_pps_efetiva: 477.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 06:03:52'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+  taxa_pps_efetiva: 1797.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 05:56:07'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+  taxa_pps_efetiva: 477.0
+wifi_rtt_ms: 0.33
+wifi_rtt_jitter_ms: 0.8
+wifi_rtt_dist: paretonormal
+dos_delay_curve:
+- - 477.0
+  - 2.4
+- - 1797.0
+  - 3.1
+pilot_gap_s: 3.0
+time_scale: 1.0
+t0_real: '2026-12-11 00:00:00'
+tz_real_h: 0
+t0_virtual: '2026-11-04 18:00:00'
+tz_virtual_h: -3.0
+v_to: '2026-11-06 06:00:00'
+t_end_real: '2026-12-12 12:00:00'
+fatia: 1/1

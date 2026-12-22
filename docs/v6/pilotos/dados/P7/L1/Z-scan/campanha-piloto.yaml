@@ -1,0 +1,39 @@
+campanha: Zenoh-3D-PILOTO-V6
+protocolo: zenoh
+gateway_ip: 10.0.1.101
+atacante_ip: 10.0.1.102
+guarda_s: 2
+captura:
+  interface: eth0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 10.0.1.103/105/106
+ataques:
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-11 19:37:32'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  rotulo: ATTACK-Scan
+  taxa_min: 2790.0
+  taxa_max: 2790.0
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-11 23:45:17'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  rotulo: ATTACK-Scan
+  taxa_min: 2790.0
+  taxa_max: 2790.0
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-12 03:53:01'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  rotulo: ATTACK-Scan
+  taxa_min: 2790.0
+  taxa_max: 2790.0
+wifi_rtt_ms: 0.95
+pilot_gap_s: 20.0
+time_scale: 1
+t_end_real: '2026-12-13 05:56:54'
+fatia: 1/1

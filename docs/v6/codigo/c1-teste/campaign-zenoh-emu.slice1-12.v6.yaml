@@ -1,0 +1,222 @@
+# D2: cronograma-base campanha-zenoh-36h-classic.yaml, fatia 1/12: virtual [2026-11-04 18:00:00, 2026-11-04 21:00:00) (UTC-3) -> real 2026-12-11 00:00:00..2026-12-11 03:00:00 (UTC), k=1
+campanha: Zenoh-3D
+protocolo: zenoh
+gateway_ip: 10.0.1.101
+atacante_ip: 10.0.1.102
+guarda_s: 2
+captura:
+  interface: eth0
+  destino: /mnt/capture/pcaps
+  filtro_extra: and not host 10.0.1.103/105/106
+ataques:
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-12-11 00:00:00'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-12-11 00:07:44'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-12-11 00:15:29'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 00:23:13'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 385.0
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-12-11 00:30:58'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-12-11 00:38:42'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-12-11 00:46:27'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 00:54:11'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 385.0
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-12-11 01:01:56'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-12-11 01:09:40'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-12-11 01:17:25'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  rotulo: ATTACK-Fuzzing
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-12-11 01:25:09'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 01:32:54'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 385.0
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-11 01:40:38'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 01:48:23'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+  taxa_pps_efetiva: 477.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 01:56:07'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+  taxa_pps_efetiva: 1797.0
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-12-11 02:03:52'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-12-11 02:11:36'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-12-11 02:19:21'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 02:27:05'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 385.0
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-12-11 02:34:50'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-12-11 02:42:34'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-12-11 02:50:19'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-12-11 02:58:03'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+  taxa_pps: 385.0
+wifi_rtt_ms: 0.33
+wifi_rtt_jitter_ms: 0.8
+wifi_rtt_dist: paretonormal
+dos_delay_curve:
+- - 477.0
+  - 2.4
+- - 1797.0
+  - 3.1
+pilot_gap_s: 20.0
+time_scale: 1.0
+t0_real: '2026-12-11 00:00:00'
+tz_real_h: 0
+t0_virtual: '2026-11-04 18:00:00'
+tz_virtual_h: -3.0
+v_to: '2026-11-04 21:00:00'
+t_end_real: '2026-12-11 03:00:00'
+fatia: 1/12

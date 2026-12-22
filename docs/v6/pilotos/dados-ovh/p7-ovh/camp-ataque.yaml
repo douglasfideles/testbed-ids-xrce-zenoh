@@ -1,0 +1,45 @@
+campanha: XRCE-DDS-3D-PILOT-P7
+protocolo: xrce
+gateway_ip: 10.0.0.101
+atacante_ip: 10.0.0.102
+guarda_s: 2
+time_scale: 1.0
+ataques:
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-11 19:48:23'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  rotulo: ATTACK-Scan
+  taxa_min: 2350.0
+  taxa_max: 2710.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 19:40:38'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+  taxa_pps_efetiva: 1770.0
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-12-11 19:48:23'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  rotulo: ATTACK-Scan
+  taxa_min: 2350.0
+  taxa_max: 2710.0
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-12-11 19:40:38'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+  taxa_pps_efetiva: 1770.0
+wifi_rtt_ms: 3.65
+pilot_gap_s: 20.0
