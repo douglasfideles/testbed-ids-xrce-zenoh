@@ -1,0 +1,44 @@
+--- a/src/link/transport/tcp/tcp_posix.c	2026-12-12 11:22:56.342270177 -0300
++++ b/src/link/transport/tcp/tcp_posix.c	2026-12-12 11:22:56.522269865 -0300
+@@ -24,6 +24,7 @@
+ #include <stdbool.h>
+ #include <stddef.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <sys/types.h>
+ #include <unistd.h>
+@@ -86,6 +87,17 @@
+             ret = _Z_ERR_GENERIC;
+         }
+ #endif
++        /* v6.1 (emulacao D2-wifi): buffer de envio pequeno, como a fila curta do lwIP no ESP32.
++           So com ZP_TCP_SNDBUF > 0 no ambiente; sem a variavel nada muda. */
++        {
++            const char *zp_sb = getenv("ZP_TCP_SNDBUF");
++            int zp_sbv = (zp_sb != NULL) ? atoi(zp_sb) : 0;
++            if ((ret == _Z_RES_OK) && (zp_sbv > 0) &&
++                (setsockopt(sock->_fd, SOL_SOCKET, SO_SNDBUF, (void *)&zp_sbv, sizeof(zp_sbv)) < 0)) {
++                _Z_ERROR_LOG(_Z_ERR_GENERIC);
++                ret = _Z_ERR_GENERIC;
++            }
++        }
+         struct linger ling;
+         ling.l_onoff = 1;
+         ling.l_linger = Z_TRANSPORT_LEASE / 1000;
+@@ -293,7 +305,14 @@
+ 
+ static size_t _z_tcp_posix_write(_z_sys_net_socket_t sock, const uint8_t *ptr, size_t len) {
+ #if defined(ZENOH_LINUX)
+-    return (size_t)send(sock._fd, ptr, len, MSG_NOSIGNAL);
++    /* v6.1 (emulacao D2-wifi): com ZP_TCP_EOR=1 cada envio fecha um registro (MSG_EOR) e o Linux
++       nao junta publicacoes num mesmo segmento. Sem a variavel nada muda. */
++    static int zp_eor = -1;
++    if (zp_eor < 0) {
++        const char *zp_e = getenv("ZP_TCP_EOR");
++        zp_eor = ((zp_e != NULL) && (atoi(zp_e) > 0)) ? MSG_EOR : 0;
++    }
++    return (size_t)send(sock._fd, ptr, len, MSG_NOSIGNAL | zp_eor);
+ #else
+     return (size_t)send(sock._fd, ptr, len, 0);
+ #endif

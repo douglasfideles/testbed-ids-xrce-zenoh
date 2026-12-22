@@ -1,0 +1,5 @@
+capture/
+data/
+labels/
+campaigns/
+images/attacker/rogue_*.py

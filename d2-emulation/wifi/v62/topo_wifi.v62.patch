@@ -1,0 +1,22 @@
+--- /root/runs/v6/pilotos/V61/shadow/d2-emulation/wifi/topo_wifi.py	2026-12-13 03:52:45.618684692 +0000
++++ /root/runs/v6/pilotos/V62/shadow/d2-emulation/wifi/topo_wifi.py	2026-12-15 14:49:17.344974150 +0000
+@@ -794,6 +794,19 @@
+     for n in nodes:
+         n.cmd("%s >/var/log/mirror.log 2>&1 &" % mirror)
+     log("*** %d nós publicando" % len(nodes))
++    # ---- v6.2 (ADENDO-v6.1 §27): fim de sessão do nó Zenoh como no ESP32 físico (lwIP): o broker encerra com RST,
++    #      o nó não manda FIN/RST e retransmite a janela em rajadas. Um injetor por nó, no netns dele (v62/lwip_rst.py).
++    if PROTO == "zenoh" and env("NODE_LWIP_RST", "0") == "1":
++        _inj = os.path.join(HERE, "v62", "lwip_rst.py")
++        _cal = env("LWIP_RST_CAL", os.path.join(HERE, "v62", "cal-lwip-rst-D1v6.json"))
++        for _i, n in enumerate(nodes):
++            _lg = os.path.join(RUNDIR, "lwip_rst-%s.log" % n.name)
++            _p = subprocess.Popen(["nsenter", "-t", str(n.pid), "-n", sys.executable, _inj, "--iface", iface_of(n),
++                                   "--broker", BROKER_IP, "--broker-pid", str(broker.pid), "--cal", _cal,
++                                   "--seed", str(SID * 100 + _i + 1), "--log", _lg],
++                                  stdout=open(_lg + ".err", "w"), stderr=subprocess.STDOUT)
++            _helpers.append(_p)
++        log("*** v6.2: injetor lwIP de fim de sessão em %d nós (cal %s)" % (len(nodes), os.path.basename(_cal)))
+     time.sleep(3)
+ 
+     # ---- barreira: T0 comum a todas as fatias do lote, marcado quando todas estão prontas ----

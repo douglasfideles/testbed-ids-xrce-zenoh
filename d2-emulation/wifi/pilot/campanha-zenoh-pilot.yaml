@@ -1,0 +1,70 @@
+campanha: Zenoh-3D-PILOT
+protocolo: zenoh
+gateway_ip: 10.0.1.101
+guarda_s: 2
+time_scale: 1
+wifi_rtt_ms: 1.7
+ataques:
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-04 18:00:00'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.1.107
+  - 10.0.1.101
+  rotulo: ATTACK-MitM
+- tipo: rogue_publisher
+  ferramenta: zenoh-py
+  inicio: '2026-11-04 18:07:44'
+  duracao_min: 2
+  protocolo_alvo: zenoh
+  router: tcp/10.0.1.101:7447
+  keyexpr: testbed/telemetry
+  taxa_pps: 10
+  node_forjado: 99
+  rotulo: ATTACK-RoguePublisher
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-04 18:15:29'
+  duracao_min: 2
+  rede: 10.0.1.0/24
+  rotulo: ATTACK-Recon
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-04 18:23:13'
+  duracao_min: 2
+  multicast_addr: 224.0.0.224
+  multicast_porta: 7446
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-04 19:17:25'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  rotulo: ATTACK-Fuzzing
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-04 19:40:38'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-04 19:48:23'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-04 19:56:07'
+  duracao_min: 2
+  alvo: 10.0.1.101
+  porta: 7447
+  transporte: tcp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy

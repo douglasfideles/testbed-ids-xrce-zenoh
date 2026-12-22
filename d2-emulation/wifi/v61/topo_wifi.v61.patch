@@ -1,0 +1,22 @@
+--- a/d2-emulation/wifi/topo_wifi.py	2026-12-12 11:34:04.285209872 -0300
++++ b/d2-emulation/wifi/topo_wifi.py	2026-12-12 11:34:04.321209875 -0300
+@@ -549,7 +549,8 @@
+                                 position="50,48,0", cpu_shares=(40 if NNODES <= 3 else 20 * NNODES),
+                                 volumes=["%s:/cap" % CAPDIR], **common)
+ 
+-    node_img = {"xrce": "d2/node_xrce", "zenoh": "d2/node_zenohpico"}[PROTO]
++    # v6.1: imagem do nó Zenoh trocável (padrão = a congelada)
++    node_img = {"xrce": "d2/node_xrce", "zenoh": env("NODE_IMAGE_ZENOH", "d2/node_zenohpico") or "d2/node_zenohpico"}[PROTO]
+     nodes = []
+     for i, oct_ in enumerate(OCTS, start=1):
+         tr = os.path.join(TRACES, "node%d.csv" % ((i - 1) % 4 + 1))
+@@ -557,6 +558,9 @@
+             e = {"NODE_ID": str(i), "AGENT_IP": BROKER_IP, "AGENT_PORT": "8888", "TIME_SCALE": str(K)}
+         else:
+             e = {"NODE_ID": str(i), "ROUTER_IP": BROKER_IP, "ZENOH_PORT": "7447", "TIME_SCALE": str(K)}
++            # v6.1: envio TCP do nó Zenoh (só age na imagem d2/node_zenohpico:v61; vazio = congelado)
++            for _zk in ("ZP_TCP_EOR", "ZP_TCP_SNDBUF"):
++                if env(_zk): e[_zk] = env(_zk)
+         # paridade de tamanho: sem a opção de timestamp TCP nos nós (o lwIP do ESP32 não usa).
+         # Tem de ser na CRIAÇÃO do contêiner: `sysctl -w` dentro dele não tem efeito (/proc/sys ro).
+         n = net.addStation(nm("node%d" % i), dimage=node_img,

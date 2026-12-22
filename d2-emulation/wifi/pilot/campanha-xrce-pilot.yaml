@@ -1,0 +1,70 @@
+campanha: XRCE-DDS-3D-PILOT
+protocolo: xrce
+gateway_ip: 10.0.0.101
+guarda_s: 2
+time_scale: 1
+wifi_rtt_ms: 1.7
+ataques:
+- tipo: host_discovery
+  ferramenta: nmap
+  inicio: '2026-11-01 20:45:00'
+  duracao_min: 2
+  rede: 10.0.0.0/24
+  rotulo: ATTACK-Recon
+- tipo: rogue_publisher
+  ferramenta: xrce-client
+  inicio: '2026-11-01 20:52:44'
+  duracao_min: 2
+  protocolo_alvo: xrce
+  alvo: 10.0.0.101
+  porta: 8888
+  taxa_pps: 10
+  node_forjado: 255
+  rotulo: ATTACK-RoguePublisher
+- tipo: discovery_flood
+  ferramenta: socket
+  inicio: '2026-11-01 21:00:29'
+  duracao_min: 2
+  multicast_addr: 239.255.0.1
+  multicast_porta: 7400
+  rotulo: ATTACK-DiscoveryFlood
+- tipo: mitm_arp
+  ferramenta: arpspoof
+  inicio: '2026-11-01 21:08:13'
+  duracao_min: 2
+  alvo_par:
+  - 10.0.0.103
+  - 10.0.0.101
+  rotulo: ATTACK-MitM
+- tipo: fuzzing
+  ferramenta: socket
+  inicio: '2026-11-01 22:10:09'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  porta: 8888
+  transporte: udp
+  rotulo: ATTACK-Fuzzing
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-01 22:25:38'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 2000
+  rotulo: ATTACK-DoS-Heavy
+- tipo: port_scan
+  ferramenta: nmap
+  inicio: '2026-11-01 22:33:23'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  rotulo: ATTACK-Scan
+- tipo: dos_flood
+  ferramenta: hping3
+  inicio: '2026-11-01 22:41:07'
+  duracao_min: 2
+  alvo: 10.0.0.101
+  porta: 8888
+  transporte: udp
+  taxa_pps: 500
+  rotulo: ATTACK-DoS-Light

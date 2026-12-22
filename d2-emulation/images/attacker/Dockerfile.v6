@@ -1,0 +1,15 @@
+# d2/attacker:v6 (PLANO-V6 §2.3 item 1, 10/12/2026)
+# = d2/attacker:unified (3034153bc883: 13 binários de protocolo em /opt/bin, 7 XRCE + 6 Zenoh;
+#   rogue_zenoh.py/rogue_xrce.py; orquestrador md5 6c3d0454) + o orquestrador da v6.
+# Única diferença: /opt/orchestrator_emu.py (jitter/distribuição do netem e curva pps->atraso só nas
+# janelas de dos_flood; sem as chaves novas na campanha o comportamento é o da v5).
+#
+#   cd d2-emulation && docker build -t d2/attacker:v6 -f images/attacker/Dockerfile.v6 images/attacker
+#   docker run --rm --entrypoint md5sum d2/attacker:v6 /opt/orchestrator_emu.py   # = md5 do arquivo local
+ARG BASE=d2/attacker:unified
+FROM ${BASE}
+COPY orchestrator_emu.py /opt/orchestrator_emu.py
+RUN chmod +x /opt/orchestrator_emu.py \
+    && ls /usr/lib/tc/normal.dist /usr/lib/tc/pareto.dist /usr/lib/tc/paretonormal.dist >/dev/null
+LABEL testbed.v6.orchestrator="orchestrator_emu.py v6 (dos_flood netem jitter/dist/curve)"
+CMD ["/bin/bash"]

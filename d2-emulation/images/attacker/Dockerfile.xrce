@@ -1,0 +1,15 @@
+# Estende d2/attacker (ubuntu 22.04: 6 binários zenoh-pico + orquestrador blindado) com os
+# 7 ataques de protocolo XRCE-DDS do NetSecBed (Fase 2). Aditivo: preserva tudo do zenoh e
+# só acrescenta os 7 binários xrce em /opt/bin (linkam Micro-XRCE-DDS-Client 3.0.2 +
+# Micro-CDR 2.0.2, build com internet no próprio docker build).
+FROM d2/attacker
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential cmake git pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+COPY proto_src_xrce/ /tmp/px/
+COPY build_xrce.sh /tmp/build_xrce.sh
+# build + limpa as árvores de código (as libs .so instaladas em /usr/local ficam)
+RUN bash /tmp/build_xrce.sh \
+    && rm -rf /tmp/px /tmp/build_xrce.sh /opt/Micro-CDR /opt/Micro-XRCE-DDS-Client
+CMD ["/bin/bash"]
