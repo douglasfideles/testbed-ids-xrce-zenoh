@@ -1,0 +1,40 @@
+# Serviço DESTACADO do orquestrador de ataques — roda no ORANGE (.102, atacante).
+# Template por protocolo (§1: uma campanha por vez): o %i é o nome da campanha.
+#   sudo systemctl start orchestrator@xrce     -> roda campanha-xrce.yaml
+#   sudo systemctl start orchestrator@zenoh    -> roda campanha-zenoh.yaml
+# Destacado = sobrevive ao PC do pesquisador desligar e a reboot do Orange.
+# O gate de relógio roda no início; se Orange↔Pi estiver torto, o serviço FALHA (não
+# captura com rótulo desalinhado). Ver estado: systemctl status orchestrator@xrce
+# Parar: sudo systemctl stop orchestrator@xrce
+#
+# IMPORTANTE: preencha os horários reais (inicio: "AAAA-MM-DD HH:MM:SS") no YAML antes de
+# iniciar — em modo campanha o orquestrador ESPERA cada janela (os placeholders "XX" quebram).
+#
+# Instalar: sudo cp orchestrator@.service /etc/systemd/system/ && sudo systemctl daemon-reload
+
+[Unit]
+Description=Orquestrador de ataques testbed D1 (campanha %i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/douglorange/attacks
+ExecStart=/usr/bin/python3 /home/douglorange/attacks/orchestrator.py \
+          /home/douglorange/attacks/campanha-%i.yaml \
+          --labels /home/douglorange/attacks/labels-%i.csv \
+          --max-clock-offset 1.5
+# gate 1.5s (não 0.5): o NTP do Orange é por Wi-Fi (jitter alto, offset oscila
+# até ~0.9s). A guarda de 2s das janelas absorve ~1s de offset, então 1.5s é seguro.
+Environment=PYTHONUNBUFFERED=1
+# Reinicia só EM FALHA (ex.: gate abortou pós-reboot, NTP não pronto): re-tenta em 60s,
+# quando o NTP já sincronizou. O orquestrador é reboot-safe (PULA janelas vencidas >2min),
+# então re-rodar NÃO dispara em lote — retoma da janela futura. RestartSec espaça as tentativas.
+Restart=on-failure
+RestartSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

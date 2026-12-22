@@ -1,0 +1,16 @@
+[Unit]
+Description=Subscriber de telemetria Zenoh (sink) — faz os nós zenoh-pico publicarem
+After=zenohd.service
+Requires=zenohd.service
+# sobe e desce junto com o zenohd (o controller_pi.py só faz start/stop do zenohd)
+PartOf=zenohd.service
+
+[Service]
+User=dfidele
+# venv com eclipse-zenoh==1.10.1 (mesma versão do router e do D2)
+ExecStart=/home/dfidele/zenoh-sink-venv/bin/python -u /home/dfidele/zenoh_sink.py --csv /mnt/capture/zenoh-sink.csv
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=zenohd.service

@@ -1,0 +1,17 @@
+[Unit]
+Description=Zenoh router zenohd v1.10.1 (testbed D1 - campanha Zenoh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dfidele
+Environment=RUST_LOG=zenoh=warn
+# run7 fase Zenoh: só TCP, fiel ao run5 (o UDP do run6/NetSecBed foi removido nesta recoleta).
+# 20/12 NSB-fisico c2: TCP+UDP 7447 como no run6 (ataques NetSecBed do Zenoh são UDP). Voltar a só TCP depois.
+ExecStart=/home/dfidele/zenohd -l tcp/0.0.0.0:7447 -l udp/0.0.0.0:7447
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

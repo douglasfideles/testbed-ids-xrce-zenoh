@@ -1,0 +1,12 @@
+# Vigia da campanha (Pi ou Orange): uma volta de checagem + reparo. Disparado pelo campaign-wd.timer.
+[Unit]
+Description=Vigia da campanha (checa e corrige; 20/12 NSB-fisico c2)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /usr/local/bin/campaign_wd.py
+TimeoutStartSec=150
+StandardOutput=journal
+StandardError=journal

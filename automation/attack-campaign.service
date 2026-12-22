@@ -1,0 +1,19 @@
+# Controlador da campanha — lado ORANGE (.102). Dispara o orquestrador por fase.
+# Instalar: sudo cp controller_orange.py /usr/local/bin/ ; sudo cp attack-campaign.service /etc/systemd/system/
+#           sudo systemctl daemon-reload ; sudo systemctl enable --now attack-campaign
+[Unit]
+Description=Controlador da campanha 3 dias (Orange: orquestrador por fase)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /usr/local/bin/controller_orange.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

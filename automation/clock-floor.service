@@ -1,0 +1,10 @@
+# Pi sem RTC e sem NTP externo: no boot o systemd usa o mtime de
+# /var/lib/systemd/timesync/clock como piso do relógio. Só o timesyncd atualiza esse
+# arquivo, mas aqui quem roda é o chrony → ele parou em 24/10 e um reboot em 01/11 voltou
+# o relógio 8 dias (quase re-disparou a campanha antiga). Este timer o mantém fresco.
+[Unit]
+Description=Atualiza o piso de relógio do boot (Pi sem RTC)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/touch /var/lib/systemd/timesync/clock

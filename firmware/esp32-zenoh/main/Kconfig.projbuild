@@ -1,0 +1,27 @@
+menu "Testbed Zenoh"
+
+    config ZPUB_WIFI_SSID
+        string "SSID do Wi-Fi do testbed"
+        default "TESTBED"
+
+    config ZPUB_WIFI_PASS
+        string "Senha do Wi-Fi"
+        default "changeme"
+
+    config ZPUB_ROUTER_IP
+        string "IP do zenohd (Raspberry Pi 4)"
+        default "192.168.0.101"
+
+    config ZPUB_ROUTER_PORT
+        int "Porta TCP do zenohd"
+        default 7447
+
+    config ZPUB_NODE_ID
+        int "ID único deste nó (vai no payload p/ rótulo no dataset)"
+        default 1
+
+    config ZPUB_PERIOD_MS
+        int "Cadência de publicação (ms) — casar com XRCE/IoTZoo"
+        default 100
+
+endmenu

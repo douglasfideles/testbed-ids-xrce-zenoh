@@ -1,0 +1,16 @@
+# Watchdog de Wi-Fi do Orange — auto-recupera a wlan0 se perder o Pi.
+# Instalar: sudo cp wifi_watchdog.sh /usr/local/bin/ ; sudo cp wifi-watchdog.service /etc/systemd/system/
+#           sudo systemctl daemon-reload ; sudo systemctl enable --now wifi-watchdog
+[Unit]
+Description=Watchdog de Wi-Fi (Orange) - recupera wlan0 se perder o Pi
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/bin/bash /usr/local/bin/wifi_watchdog.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

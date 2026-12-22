@@ -1,0 +1,23 @@
+[Unit]
+Description=Testbed D1 - captura pcap (tcpdump eth0 -> /mnt/capture/pcaps)
+After=network-online.target mnt-capture.mount
+Wants=network-online.target
+# Só captura se o HD de captura estiver montado (NUNCA grava no SD):
+RequiresMountsFor=/mnt/capture
+ConditionPathIsMountPoint=/mnt/capture
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir -p /mnt/capture/pcaps
+# -i eth0: porta cabeada do Pi ligada ao AP do experimento. -n: sem DNS. -B 16384: buffer 16MB (aguenta rajada de flood).
+# -Z dfidele: grava os pcaps como dfidele. -G 3600: rotaciona de hora em hora (limita perda em queda).
+# Filtro: exclui o PC do pesquisador (192.168.0.100). FILTER_EXTRA (opcional, do env file)
+# adiciona exclusões por FASE (ex.: nós do outro protocolo) — o controlador o reescreve.
+# OBS systemd: %% escapa o % do strftime; sh -c expande ${FILTER_EXTRA}.
+EnvironmentFile=-/etc/testbed-capture.env
+ExecStart=/bin/sh -c '/usr/bin/tcpdump -i eth0 -n -B 16384 -Z dfidele -G 3600 -w /mnt/capture/pcaps/cap_%%Y%%m%%d-%%H%%M%%S.pcap not host 192.168.0.100 ${FILTER_EXTRA}'
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
