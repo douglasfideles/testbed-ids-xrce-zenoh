@@ -1,0 +1,13 @@
+# Jobs do regen_mitm_v2.sh para as réplicas (docs/replicas/PLANO.md).
+#   JOBS_FILE=processing/jobs-replicas.txt processing/regen_mitm_v2.sh ~/mitm-work-replicas
+# cenário | rotulado de entrada (relativo ao repo) | atacante | rótulos (só D1) | dir de saída | proto
+# O campo "cenário" é o que o clean_dataset.py entende (D1 = físico, D2 = emulado); o que
+# separa as réplicas é o DIR DE SAÍDA. Copie só as linhas das rodadas que já existem.
+D2|d2-emulation/runs/d2-r2/xrce/data/dataset-xrce-emu.csv|10.0.0.102||D2-r2|xrce
+D2|d2-emulation/runs/d2-r2/zenoh/data/dataset-zenoh-emu.csv|10.0.1.102||D2-r2|zenoh
+D2|d2-emulation/runs/d2-r3/xrce/data/dataset-xrce-emu.csv|10.0.0.102||D2-r3|xrce
+D2|d2-emulation/runs/d2-r3/zenoh/data/dataset-zenoh-emu.csv|10.0.1.102||D2-r3|zenoh
+D2|d2-emulation/runs/d2-cal/xrce/data/dataset-xrce-emu.csv|10.0.0.102||D2-cal|xrce
+D2|d2-emulation/runs/d2-cal/zenoh/data/dataset-zenoh-emu.csv|10.0.1.102||D2-cal|zenoh
+D1|d1-physical/run7-xrce/dataset-xrce.csv|192.168.0.102|labels/run7/labels-xrce-3d.csv|D1-r2|xrce
+D1|d1-physical/run7-zenoh/dataset-zenoh.csv|192.168.0.102|labels/run7/labels-zenoh-3d.csv|D1-r2|zenoh

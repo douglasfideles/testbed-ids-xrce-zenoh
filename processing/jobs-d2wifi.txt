@@ -1,0 +1,9 @@
+# Jobs do regen_mitm_v2.sh para o D2-wifi (emulação com Wi-Fi 802.11 real; ver
+# docs/replicas/runbook-d2-wifi-vps.md e d2-emulation/wifi/). Saída: datasets-{limpos,sem-ruido}/D2-wifi.
+#   JOBS_FILE=$PWD/processing/jobs-d2wifi.txt processing/regen_mitm_v2.sh ~/mitm-work-d2wifi
+# cenário | rotulado de entrada (relativo ao repo) | atacante | rótulos (só D1) | dir de saída | proto
+# Cenário = D2 (emulado). IPB por protocolo como no D2 bridge: XRCE 10.0.0, Zenoh 10.0.1 (ipb_of em
+# d2_wifi_full.sh); atacante = .102. Na VM a rodada sai em ~/runs/d2-wifi: criar o symlink
+#   ln -s ~/runs/d2-wifi d2-emulation/runs/d2-wifi   (ou copiar os dois CSVs para esse caminho).
+D2|d2-emulation/runs/d2-wifi/xrce/data/dataset-xrce-emu.csv|10.0.0.102||D2-wifi|xrce
+D2|d2-emulation/runs/d2-wifi/zenoh/data/dataset-zenoh-emu.csv|10.0.1.102||D2-wifi|zenoh

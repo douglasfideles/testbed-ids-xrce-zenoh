@@ -1,0 +1,6 @@
+# Jobs do regen_mitm_v2.sh para o D2-netimpair (D2 LOCAL com imperfeição de rede netem/tbf;
+# ver docs/replicas/runbook-d2-netimpair-local.md). Saída: datasets-{limpos,sem-ruido}/D2-netimpair.
+#   JOBS_FILE=$PWD/processing/jobs-d2netimpair.txt processing/regen_mitm_v2.sh ~/mitm-work-d2netimpair
+# cenário | entrada (relativo ao repo) | atacante | rótulos (só D1) | dir de saída | proto
+D2|d2-emulation/runs/d2-netimpair/xrce/data/dataset-xrce-emu.csv|10.0.0.102||D2-netimpair|xrce
+D2|d2-emulation/runs/d2-netimpair/zenoh/data/dataset-zenoh-emu.csv|10.0.1.102||D2-netimpair|zenoh
